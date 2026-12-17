@@ -12,13 +12,17 @@ Own the sequence from ready specs to verified local changes. Use the existing ha
 
 ## Establish the task
 
+Resolve the supplied spec directory to an absolute path. It may be outside the checkout, including in Obsidian. Run Git and implementation commands from the target checkout, using recorded project information to verify that external specs belong there. If the checkout cannot be identified or the specs conflict with the current checkout, ask which checkout to use.
+
 Read applicable repository instructions, both specs, and the relevant code. Require confirmed product decisions, a complete technical design, and observable acceptance criteria. Invoking delivery on supplied ready specs is the handoff; do not request redundant approval. Missing or materially incomplete specs go back through `btav-spec` before implementation. Do not silently create requirements.
 
 Require a Git checkout and a valid review base. Read [Shared diff selection](../btav-review/references/diff-selection.md), resolve the anchor before implementation, and save its commit ID. Inventory committed task changes and staged, unstaged, and non-ignored untracked files. Preserve unrelated work. If existing work cannot be separated from the task, clarify the scope before editing; never stash, reset, or discard it to obtain a clean checkout.
 
 Check that the technical design still fits the current repository. Explain stale assumptions and return material behavior or architecture departures to specification work. Small implementation adjustments within the agreed design can be recorded with their rationale.
 
-Read [Progress and recovery](references/progress.md), then load or create the local task record when writes are permitted. If native plan mode prohibits implementation or logging, present the intended work and prerequisites in conversation; do not change modes or claim delivery started.
+If native plan mode prohibits implementation or logging, present the intended work and prerequisites in conversation. Otherwise, check that this session can launch fresh reviewers before editing code. If they are unavailable, report that prerequisite and stop before implementation.
+
+Read [Progress and recovery](references/progress.md), then load or create the local task record in the target checkout.
 
 ## Implement and verify
 

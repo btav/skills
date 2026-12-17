@@ -14,7 +14,7 @@ Produce two connected documents: product behavior first, technical design second
 
 Read applicable repository instructions and relevant product documentation and code before asking questions answerable through exploration. Scope exploration to the change. Existing behavior is evidence, not automatically the desired behavior; distinguish inspected facts, proposals, assumptions, and unresolved decisions. Cite existing-code claims with verified file locations.
 
-Use an explicit artifact location or the project's established spec convention. Otherwise use `docs/specs/<change>/product.md` and `tech.md` in the target repository, with a short descriptive change name. Inspect existing files before writing; refine a matching spec without overwriting an unrelated change. Do not create a Git repository or require existing code to discuss a new product.
+Read [Planning artifacts](references/artifact-storage.md) to choose the destination. Inspect existing files before writing; refine a matching spec without overwriting an unrelated change. Do not create a Git repository or require existing code to discuss a new product.
 
 ## Product first
 

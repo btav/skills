@@ -16,6 +16,7 @@ When a task matches a row, apply the named skill instead of improvising the same
 
 | The task is to… | Apply |
 |---|---|
+| Make a short implementation plan | `btav-plan` |
 | Develop product and technical specs for a change | `btav-spec` |
 | Implement and verify a change from ready specs | `btav-deliver` |
 | Review a diff, branch, or PR | `btav-review` |
