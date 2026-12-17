@@ -12,4 +12,4 @@ Read applicable repository instructions and inspect the relevant code and checks
 
 Name a specific test, command, or manual scenario and the expected result. Label any test that needs to be added as proposed. Keep the plan short. Use `btav-spec` when the user wants paired specs and the `btav-deliver` handoff.
 
-Read [Planning artifacts](../btav-spec/references/artifact-storage.md). Save the plan as `plan.md` when the user supplies a destination or the Obsidian vault is configured and writable. Include the plan in the reply and give its saved path when applicable. Stop after planning.
+Read [Planning artifacts](../btav-spec/references/artifact-storage.md). Save the plan as `plan.md` when the user supplies a destination or the Obsidian vault is configured and writable. Include the plan in the reply and give its saved path when applicable. The user can hand the saved file or the plan in chat to `btav-deliver`. Stop after planning.

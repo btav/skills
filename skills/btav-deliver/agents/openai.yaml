@@ -1,7 +1,7 @@
 interface:
   display_name: "btav deliver"
-  short_description: "Implement ready specs and verify local delivery"
-  default_prompt: "Use $btav-deliver with this spec directory to implement the change, verify acceptance, run bounded review, and hand back local changes."
+  short_description: "Implement and verify a ready plan or spec"
+  default_prompt: "Use $btav-deliver with this plan or spec directory to implement the change, verify acceptance, run bounded review, and hand back local changes."
 
 policy:
   allow_implicit_invocation: false

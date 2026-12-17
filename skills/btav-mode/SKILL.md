@@ -18,7 +18,7 @@ When a task matches a row, apply the named skill instead of improvising the same
 |---|---|
 | Make a short implementation plan | `btav-plan` |
 | Develop product and technical specs for a change | `btav-spec` |
-| Implement and verify a change from ready specs | `btav-deliver` |
+| Implement and verify a change from a ready plan or specs | `btav-deliver` |
 | Review a diff, branch, or PR | `btav-review` |
 | Review and fix repeatedly until clean | `btav-review-loop` |
 | Walk through a diff hunk-by-hunk | `btav-diff` |
