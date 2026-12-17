@@ -78,7 +78,7 @@ Treat these as non-fixable by default:
 - `question:`
 - `praise:`
 
-A clean pass is a review with no actionable findings. Determine this from the findings section, ignoring file-summary bullets and `praise:` for loop control.
+A clean pass is a review with no actionable findings that does not hit the question-only stop condition. Determine this from the findings section, ignoring file-summary bullets and `praise:` for loop control.
 
 If the review has no findings and ends with:
 
@@ -88,7 +88,7 @@ Verdict: approve — no issues found.
 
 that is a clean pass, including when it starts with a file summary or reports no changed files. Do not require the entire review output to match the verdict line.
 
-If only `question:` items remain, stop and show them to the user instead of guessing.
+A review is question-only when it has a `question:` and no actionable findings remain, even if it also has nitpicks or other non-actionable comments. Stop and show the questions to the user before awarding any clean-pass credit.
 
 Keep a compact finding ledger in session notes, not a new repository file. Give each distinct defect a stable ID and track its location, disposition (`open`, `fixed`, `disagreed`, or `deferred`), supporting evidence, and fix attempts. Merge duplicate reports under that ID even when wording or line numbers change. A repeat of the same defect keeps its attempt count; a claimed fix needs current verification and fresh review. Deferred actionable findings remain unresolved.
 
@@ -140,12 +140,7 @@ When a calling workflow supplies recovery state for an interrupted loop, retain 
 - initialize total-pass count to `0` before the first review
 - every fresh reviewer output, including the initial review, increments total-pass count by `1`
 
-If a pass is clean and `clean-pass count` is `1`, immediately launch one more fresh reviewer pass without making edits.
-
-Stop when either:
-
-- clean-pass count reaches `2`
-- total-pass count reaches `6`
+After each pass, apply the stop conditions before making fixes or launching another reviewer. If pass six is the second consecutive clean pass, count it as a clean review outcome. At six consumed passes, never launch another reviewer, including on resume. If none of the stop conditions applies and the clean-pass count is `1`, launch the next reviewer without making edits.
 
 ## Stop conditions
 
@@ -154,7 +149,7 @@ Stop the loop when any of these is true:
 - two consecutive fresh review passes are clean
 - total review passes reach `6`
 - a single degraded review/fix pass has completed
-- only `question:` findings remain
+- the latest review is question-only
 - the remaining findings can't be verified from the code with reasonable confidence
 - the same finding survives two fix attempts without a clear next move
 - a confirmed verification failure cannot be fixed within the task's scope or available environment

@@ -1,0 +1,7 @@
+interface:
+  display_name: "btav plan"
+  short_description: "Make a short implementation plan"
+  default_prompt: "Use $btav-plan to inspect the relevant code and propose a short implementation plan for this change."
+
+policy:
+  allow_implicit_invocation: false

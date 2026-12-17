@@ -21,8 +21,9 @@ flags.
 
 ## Skills
 
+- `btav-plan` — Make a short implementation plan and optionally save it to Obsidian
 - `btav-spec` — Develop a product spec with the user, then a connected technical design
-- `btav-deliver` — Implement ready specs, verify acceptance, review, and hand back local changes
+- `btav-deliver` — Implement a ready plan or paired specs, verify acceptance, and review the local changes
 - `btav-commit-msg` — Draft a short Conventional Commit subject
 - `btav-pr-body` — Draft a problem-first PR body with available verification evidence
 - `btav-diff` — Walk a diff hunk-by-hunk
@@ -49,14 +50,26 @@ Pass the task with the invocation so the mode can route it in the same turn:
 
 For repo-wide behavior, load `btav-mode` through the repository's `AGENTS.md` or equivalent global instructions. Only rely on a bare invocation persisting across later turns when the runtime supports it.
 
-## `btav-spec` and `btav-deliver`
+## Plan, specify, and deliver
 
-Use `btav-spec` to plan a feature or fix, then `btav-deliver` to build it. Specs default to `docs/specs/<change>/product.md` and `tech.md`.
+Use `btav-plan` for a quick implementation plan. Use `btav-spec` when you want to agree on product behavior and write a technical design. `btav-deliver` can build from either.
 
-| Harness | Specify | Deliver or resume |
-|---|---|---|
-| Claude | `/btav-spec <request>` | `/btav-deliver <spec-directory>` |
-| Codex | `$btav-spec <request>` | `$btav-deliver <spec-directory>` |
-| Pi | `/skill:btav-spec <request>` | `/skill:btav-deliver <spec-directory>` |
+| Harness | Plan | Specify | Deliver or resume |
+|---|---|---|---|
+| Claude | `/btav-plan <request>` | `/btav-spec <request>` | `/btav-deliver <plan-file-or-spec-directory>` |
+| Codex | `$btav-plan <request>` | `$btav-spec <request>` | `$btav-deliver <plan-file-or-spec-directory>` |
+| Pi | `/skill:btav-plan <request>` | `/skill:btav-spec <request>` | `/skill:btav-deliver <plan-file-or-spec-directory>` |
 
-`btav-deliver` loops and builds from ready specs, runs checks, reviews the changes, and drafts PR text. Run it again to resume. You handle commits, publishing, merging, and deployment.
+For a plan in the current conversation, invoke `btav-deliver` with a reference such as `use the plan above`. Delivery builds the change, runs checks, reviews the changes, and drafts PR text. Repeat the invocation with the same input to resume. You handle commits, publishing, merging, and deployment.
+
+### Store plans and specs in Obsidian
+
+Export the absolute path to your local vault folder in `~/.zshenv` and launch your coding tool from a new Zsh session. If your `~/.zshenv` sources `~/.zshenv.local`, you can put the export there.
+
+```zsh
+export OBSIDIAN_VAULT_PATH="$HOME/path/to/My Vault"
+```
+
+Plans save as `plan.md` and specs as `product.md` and `tech.md` under `$OBSIDIAN_VAULT_PATH/btav/<project>/<change>/`. An explicit destination takes precedence. With the variable unset, plans stay in chat and specs follow the project's convention, defaulting to `docs/specs/<change>/`.
+
+To deliver a plan or specs saved in Obsidian, start in the target checkout and pass the absolute plan file or spec directory to `btav-deliver`. Quote a path containing spaces.
