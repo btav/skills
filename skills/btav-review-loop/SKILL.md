@@ -88,7 +88,7 @@ Verdict: approve — no issues found.
 
 that is a clean pass, including when it starts with a file summary or reports no changed files. Do not require the entire review output to match the verdict line.
 
-If only `question:` items remain, stop and show them to the user before awarding any clean-pass credit.
+A review is question-only when it has a `question:` and no actionable findings remain, even if it also has nitpicks or other non-actionable comments. Stop and show the questions to the user before awarding any clean-pass credit.
 
 Keep a compact finding ledger in session notes, not a new repository file. Give each distinct defect a stable ID and track its location, disposition (`open`, `fixed`, `disagreed`, or `deferred`), supporting evidence, and fix attempts. Merge duplicate reports under that ID even when wording or line numbers change. A repeat of the same defect keeps its attempt count; a claimed fix needs current verification and fresh review. Deferred actionable findings remain unresolved.
 
@@ -149,7 +149,7 @@ Stop the loop when any of these is true:
 - two consecutive fresh review passes are clean
 - total review passes reach `6`
 - a single degraded review/fix pass has completed
-- only `question:` findings remain
+- the latest review is question-only
 - the remaining findings can't be verified from the code with reasonable confidence
 - the same finding survives two fix attempts without a clear next move
 - a confirmed verification failure cannot be fixed within the task's scope or available environment

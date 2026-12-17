@@ -18,7 +18,7 @@ Plans and specs may live outside the checkout, including in Obsidian. Run Git an
 
 Read applicable repository instructions, the selected plan or both specs, and the relevant code. For a plan, require a clear goal, an implementable approach, and a concrete expected result you can verify. Resolve repository facts and routine implementation details from the code. Ask about decisions that materially change scope, behavior, or architecture before editing. For paired specs, require confirmed product decisions, a complete technical design, and observable acceptance criteria. Materially incomplete paired specs go back through `btav-spec`. Invoking delivery with ready input is the handoff; do not request redundant approval or silently create requirements.
 
-If native plan mode or current permissions prohibit implementation or progress writes, present the intended work and prerequisites in conversation, then stop. Do not change modes, write a task record, or claim delivery started.
+If native plan mode or current permissions prohibit implementation, present the intended work and prerequisites in conversation, then stop. Do not change modes, write a task record, or claim delivery started.
 
 Require a Git checkout and a valid review base. Read [Shared diff selection](../btav-review/references/diff-selection.md), resolve the anchor before implementation, and save its commit ID. Inventory committed task changes and staged, unstaged, and non-ignored untracked files. Preserve unrelated work. If existing work cannot be separated from the task, clarify the scope before editing; never stash, reset, or discard it to obtain a clean checkout.
 
@@ -26,7 +26,7 @@ Check that the approach still fits the current repository. Explain stale assumpt
 
 Check that this session can launch fresh reviewers before editing code. If they are unavailable, report that prerequisite and stop before implementation.
 
-Read [Progress and recovery](references/progress.md), then load or create the local task record in the target checkout.
+Read [Progress and recovery](references/progress.md), then load or create the local task record in the target checkout. If only that write is blocked, report that no resume record was saved and continue.
 
 ## Implement and verify
 
