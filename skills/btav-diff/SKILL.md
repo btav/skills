@@ -1,6 +1,6 @@
 ---
 name: btav-diff
-description: Walk a diff hunk-by-hunk with a one-sentence behavior recap per hunk and an optional lens note (YAGNI / DRY / Hyrum / Demeter / premature opt / broken windows).
+description: Walk a diff hunk-by-hunk with a one-sentence behavior recap per hunk and an optional lens note (YAGNI / DRY / Hyrum / Demeter / premature opt / broken windows). Use only when explicitly invoked.
 disable-model-invocation: true
 ---
 

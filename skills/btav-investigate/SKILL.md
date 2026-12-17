@@ -1,6 +1,6 @@
 ---
 name: btav-investigate
-description: Given a symptom (error, stack trace, failing test, unexpected behavior), trace relevant code paths and produce a structured root-cause analysis with ranked hypotheses and evidence.
+description: Given a symptom (error, stack trace, failing test, unexpected behavior), trace relevant code paths and produce a structured root-cause analysis with ranked hypotheses and evidence. Use only when explicitly invoked.
 disable-model-invocation: true
 ---
 

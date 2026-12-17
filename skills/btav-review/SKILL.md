@@ -1,6 +1,6 @@
 ---
 name: btav-review
-description: Review a diff / branch / PR with a bullet summary of every changed file, clear code locations, plain explanations of problems, and suggested fixes shown in small diffs, using Conventional Comments prefixes and a final verdict line.
+description: Review a diff / branch / PR with a bullet summary of every changed file, clear code locations, plain explanations of problems, and suggested fixes shown in small diffs, using Conventional Comments prefixes and a final verdict line. Use only when explicitly invoked.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: btav-pr-body
-description: Draft a concise, problem-first PR body with Description / Why / Changes sections, semantic change bullets, and verification evidence when available.
+description: Draft a concise, problem-first PR body with Description / Why / Changes sections, semantic change bullets, and verification evidence when available. Use only when explicitly invoked.
 disable-model-invocation: true
 ---
 
