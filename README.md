@@ -2,7 +2,7 @@
 
 btav's AI coding workflows.
 
-Works on Claude (`/skill-name`), Codex (`$skill-name`), and Pi (`/skill:skill-name`).
+Works on Claude (`/skill-name`), Antigravity (`/skill-name`), Codex (`$skill-name`), and Pi (`/skill:skill-name`).
 
 ## Install
 
@@ -12,7 +12,7 @@ cd skills
 ./install.sh
 ```
 
-Flags: `--target claude|codex|pi|all` (default `all`), `--force`, `--no-prune`, `--dry-run`, `-h`.
+Flags: `--target claude|codex|pi|agy|all` (default `all`), `--force`, `--no-prune`, `--dry-run`, `-h`.
 
 Install prunes stale `btav-*` symlinks by default; pass `--no-prune` to keep them.
 
@@ -45,6 +45,7 @@ All are explicit-invocation only — they don't auto-fire on adjacent phrasings,
 Pass the task with the invocation so the mode can route it in the same turn:
 
 - Claude: `/btav-mode <task>`
+- Antigravity: `/btav-mode <task>`
 - Codex: `$btav-mode <task>`
 - Pi: `/skill:btav-mode <task>`
 
@@ -57,6 +58,7 @@ Use `btav-plan` for a quick implementation plan. Use `btav-spec` when you want t
 | Harness | Plan | Specify | Deliver or resume |
 |---|---|---|---|
 | Claude | `/btav-plan <request>` | `/btav-spec <request>` | `/btav-deliver <plan-file-or-spec-directory>` |
+| Antigravity | `/btav-plan <request>` | `/btav-spec <request>` | `/btav-deliver <plan-file-or-spec-directory>` |
 | Codex | `$btav-plan <request>` | `$btav-spec <request>` | `$btav-deliver <plan-file-or-spec-directory>` |
 | Pi | `/skill:btav-plan <request>` | `/skill:btav-spec <request>` | `/skill:btav-deliver <plan-file-or-spec-directory>` |
 

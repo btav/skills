@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Hunk walkthrough
 
-Invoked explicitly via `/btav-diff` in Claude, `$btav-diff` in Codex, or `/skill:btav-diff` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-diff` in Claude and Antigravity, `$btav-diff` in Codex, or `/skill:btav-diff` in Pi. Do not auto-fire on adjacent phrasings.
 
 Walk the diff hunk-by-hunk. Show, then explain in one breath. Flag a lens only when it sharpens the read.
 

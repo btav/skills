@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Review loop
 
-Invoked explicitly via `/btav-review-loop` in Claude, `$btav-review-loop` in Codex, or `/skill:btav-review-loop` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-review-loop` in Claude and Antigravity, `$btav-review-loop` in Codex, or `/skill:btav-review-loop` in Pi. Do not auto-fire on adjacent phrasings.
 
 Run a fresh reviewer. Fix what is real. Verify affected behavior and re-review with cleared context. Prefer exiting after two consecutive clean fresh reviews, but stop earlier when an explicit loop stop condition is reached. Review agreement and observed verification are separate results.
 

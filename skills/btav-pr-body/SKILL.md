@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # PR description (simple)
 
-Invoked explicitly via `/btav-pr-body` in Claude, `$btav-pr-body` in Codex, or `/skill:btav-pr-body` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-pr-body` in Claude and Antigravity, `$btav-pr-body` in Codex, or `/skill:btav-pr-body` in Pi. Do not auto-fire on adjacent phrasings.
 
 Three fixed sections. Lead with the problem and resulting behavior. Include available verification evidence. Stop.
 

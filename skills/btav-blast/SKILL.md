@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Blast radius
 
-Invoked explicitly via `/btav-blast` in Claude, `$btav-blast` in Codex, or `/skill:btav-blast` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-blast` in Claude and Antigravity, `$btav-blast` in Codex, or `/skill:btav-blast` in Pi. Do not auto-fire on adjacent phrasings.
 
 Trace the diff outward. Rank what could break. Say how sure you are. Stop.
 

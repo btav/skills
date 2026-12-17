@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Investigate
 
-Invoked explicitly via `/btav-investigate` in Claude, `$btav-investigate` in Codex, or `/skill:btav-investigate` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-investigate` in Claude and Antigravity, `$btav-investigate` in Codex, or `/skill:btav-investigate` in Pi. Do not auto-fire on adjacent phrasings.
 
 Trace the problem. Rank hypotheses. Show evidence. Stop before fixing.
 

@@ -10,6 +10,7 @@ src_dir="$repo_root/skills"
 claude_dst_dir="$HOME/.claude/skills"
 codex_dst_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 pi_dst_dir="$HOME/.pi/agent/skills"
+agy_dst_dir="$HOME/.gemini/config/skills"
 
 force=0
 dry_run=0
@@ -38,7 +39,7 @@ parse_args() {
       --no-prune) prune=0 ;;
       --target)
         if [ "$#" -lt 2 ]; then
-          echo "--target requires one of: claude, codex, pi, or all" >&2
+          echo "--target requires one of: claude, codex, pi, agy, or all" >&2
           exit 2
         fi
         target="$2"
@@ -55,9 +56,9 @@ parse_args() {
   done
 
   case "$target" in
-    claude|codex|pi|all) ;;
+    claude|codex|pi|agy|all) ;;
     *)
-      echo "invalid --target: $target (expected claude, codex, pi, or all)" >&2
+      echo "invalid --target: $target (expected claude, codex, pi, agy, or all)" >&2
       exit 2
       ;;
   esac
@@ -81,10 +82,12 @@ for_each_target() {
     claude) "$fn" "claude" "$claude_dst_dir" ;;
     codex)  "$fn" "codex" "$codex_dst_dir" ;;
     pi)     "$fn" "pi" "$pi_dst_dir" ;;
+    agy)    "$fn" "agy" "$agy_dst_dir" ;;
     all)
       "$fn" "claude" "$claude_dst_dir"
       "$fn" "codex" "$codex_dst_dir"
       "$fn" "pi" "$pi_dst_dir"
+      "$fn" "agy" "$agy_dst_dir"
       ;;
   esac
 }

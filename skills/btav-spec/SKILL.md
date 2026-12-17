@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Specify a change
 
-Invoked via `/btav-spec` in Claude, `$btav-spec` in Codex, or `/skill:btav-spec` in Pi, with a change request or existing spec directory. If neither is supplied, ask what change to specify.
+Invoked via `/btav-spec` in Claude and Antigravity, `$btav-spec` in Codex, or `/skill:btav-spec` in Pi, with a change request or existing spec directory. If neither is supplied, ask what change to specify.
 
 Produce two connected documents: product behavior first, technical design second. Finish at the specification handoff.
 

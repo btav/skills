@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Plain language (ISO 24495-1)
 
-Invoked explicitly via `/btav-plain` in Claude, `$btav-plain` in Codex, or `/skill:btav-plain` in Pi. Do not auto-fire on adjacent phrasings.
+Invoked explicitly via `/btav-plain` in Claude and Antigravity, `$btav-plain` in Codex, or `/skill:btav-plain` in Pi. Do not auto-fire on adjacent phrasings.
 
 Name the reader. Check the four principles. Quote the text, name the fix. Report and stop.
 
