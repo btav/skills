@@ -6,11 +6,11 @@ source "$(cd "$(dirname "$0")" && pwd)/lib.sh"
 
 usage() {
   cat <<EOF
-Usage: ./install.sh [--target claude|codex|pi|all] [--force] [--no-prune] [--dry-run]
+Usage: ./install.sh [--target claude|codex|pi|agy|all] [--force] [--no-prune] [--dry-run]
 
-Symlinks every directory under ./skills/ into Claude, Codex, and/or Pi skills dirs.
+Symlinks every directory under ./skills/ into Claude, Codex, Pi, and/or Antigravity skills dirs.
 
-  --target    Install target: claude, codex, pi, or all. Defaults to all.
+  --target    Install target: claude, codex, pi, agy, or all. Defaults to all.
   --force     Back up real files/dirs at the destination (to .bak.<timestamp>)
               before linking. Existing symlinks are always replaced.
   --no-prune  Keep stale links. By default, install first removes broken links

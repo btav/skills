@@ -1,12 +1,10 @@
 ---
 name: btav-investigate
-description: Given a symptom (error, stack trace, failing test, unexpected behavior), trace relevant code paths and produce a structured root-cause analysis with ranked hypotheses and evidence.
+description: Given a symptom (error, stack trace, failing test, unexpected behavior), trace relevant code paths and produce a structured root-cause analysis with ranked hypotheses and evidence. Use only when explicitly invoked.
 disable-model-invocation: true
 ---
 
 # Investigate
-
-Invoked explicitly via `/btav-investigate` in Claude, `$btav-investigate` in Codex, or `/skill:btav-investigate` in Pi. Do not auto-fire on adjacent phrasings.
 
 Trace the problem. Rank hypotheses. Show evidence. Stop before fixing.
 

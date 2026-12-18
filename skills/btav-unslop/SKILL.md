@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Improve writing
 
-Invoked explicitly via `/btav-unslop` in Claude, `$btav-unslop` in Codex, or `/skill:btav-unslop` in Pi. Do not auto-fire on adjacent phrasings.
-
 Rewrite the user's text to be simpler and cleaner without changing voice.
 
 ## Input

@@ -6,13 +6,13 @@ source "$(cd "$(dirname "$0")" && pwd)/lib.sh"
 
 usage() {
   cat <<EOF
-Usage: ./uninstall.sh [--target claude|codex|pi|all] [--dry-run]
+Usage: ./uninstall.sh [--target claude|codex|pi|agy|all] [--dry-run]
 
-Removes the symlinks install.sh created from Claude, Codex, and/or Pi skills dirs.
+Removes the symlinks install.sh created from Claude, Codex, Pi, and/or Antigravity skills dirs.
 Also clears broken links and btav-* links whose skill is no longer in ./skills/.
 Real files and directories at the destination are never touched.
 
-  --target   Target: claude, codex, pi, or all. Defaults to all.
+  --target   Target: claude, codex, pi, agy, or all. Defaults to all.
   --dry-run  Print actions without executing them.
 EOF
 }

@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Plain restatement
 
-Invoked explicitly via `/btav-bro` in Claude, `$btav-bro` in Codex, or `/skill:btav-bro` in Pi. Do not auto-fire on adjacent phrasings.
-
 Restate your last reply. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another.
 
 ## What to restate

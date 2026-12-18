@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Deliver a specified change
 
-Invoked via `/btav-deliver` in Claude, `$btav-deliver` in Codex, or `/skill:btav-deliver` in Pi, with a plan file, spec directory, or an explicit reference to a plan supplied in conversation. Repeating the invocation with the same input resumes the task after inspecting actual repository state.
+Takes a plan file, spec directory, or an explicit reference to a plan supplied in conversation. Repeating the invocation with the same input resumes the task after inspecting actual repository state.
 
 Own the sequence from the ready plan or specs to verified local changes. Use the existing harness to execute it. This workflow authorizes its documented helper skills as stages; their report-and-stop rules end the stage, then control returns here. Read helpers from this skill's sibling directory and announce their use. Preserve their review, verification, and action boundaries.
 
