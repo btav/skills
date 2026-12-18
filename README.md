@@ -16,8 +16,6 @@ Flags: `--target claude|codex|pi|agy|all` (default `all`), `--force`, `--no-prun
 
 Install prunes stale `btav-*` symlinks by default; pass `--no-prune` to keep them.
 
-The Antigravity CLI also scans `~/.gemini/skills/`, so stale copies left there by the old `gemini` target still load and older copies without `disable-model-invocation: true` can still auto-trigger. Remove them with `rm -rf ~/.gemini/skills/btav-*`.
-
 `./uninstall.sh` removes every link this repo installed. Same `--target` and `--dry-run`
 flags.
 
