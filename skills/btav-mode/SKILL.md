@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Mode (session router)
 
-Invoked explicitly via `/btav-mode` in Claude and Antigravity, `$btav-mode` in Codex, or `/skill:btav-mode` in Pi. Do not auto-fire on adjacent phrasings.
-
 Invoked-skill instructions are turn-scoped in Codex, so apply the mode to an attached task or use the global `AGENTS.md` setup for session-wide behavior. In runtimes that preserve invoked-skill instructions, the mode stays active until the user says "drop btav-mode" or "back to normal"; a bare invocation replies `btav-mode on.` and waits for the next task. When global instructions load it, apply it to the task that prompted the response; don't summarize these rules back.
 
 ## Routing

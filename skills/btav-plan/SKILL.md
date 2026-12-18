@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Plan a change
 
-Invoked via `/btav-plan` in Claude and Antigravity, `$btav-plan` in Codex, or `/skill:btav-plan` in Pi. If the change is missing, ask what to plan.
+If the change is missing, ask what to plan.
 
 Read applicable repository instructions and inspect the relevant code and checks. Give the goal and recommend the smallest approach that fits the existing code. Briefly explain why it fits, name the relevant entry point or module, and order the steps by dependency. Distinguish existing code from proposed changes. Ask a focused question before settling the approach when the answer would materially change the plan.
 

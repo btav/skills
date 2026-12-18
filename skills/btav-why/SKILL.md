@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Why (design archaeology)
 
-Invoked explicitly via `/btav-why` in Claude and Antigravity, `$btav-why` in Codex, or `/skill:btav-why` in Pi. Do not auto-fire on adjacent phrasings.
-
 Dig up the recorded reasons. Cite everything. Keep known separate from guessed. Stop.
 
 Use `btav-investigate` when something is *broken*; use this when something is *surprising* — the code works, but you want to know why it's shaped this way.

@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Code review (simple)
 
-Invoked explicitly via `/btav-review` in Claude and Antigravity, `$btav-review` in Codex, or `/skill:btav-review` in Pi. Do not auto-fire on adjacent phrasings.
-
 Start with a short summary of every changed file. Then make each finding easy to understand: where it is, what goes wrong, and how to fix it. Show a small code diff alongside the explanation. Approve generously.
 
 ## What to review

@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # How (code walkthrough)
 
-Invoked explicitly via `/btav-how` in Claude and Antigravity, `$btav-how` in Codex, or `/skill:btav-how` in Pi. Do not auto-fire on adjacent phrasings.
-
 Find the entrypoints. Trace the main flow. Explain with `file:line` receipts. Stop.
 
 Use `btav-why` for the history behind a design; use this for how the code behaves today.

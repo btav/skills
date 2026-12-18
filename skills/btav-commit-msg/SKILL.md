@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Commit message (short)
 
-Invoked explicitly via `/btav-commit-msg` in Claude and Antigravity, `$btav-commit-msg` in Codex, or `/skill:btav-commit-msg` in Pi. Do not auto-fire on adjacent phrasings.
-
 Generate one concise Conventional Commit subject and stop.
 
 ## What to summarize
