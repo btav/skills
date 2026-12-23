@@ -7,7 +7,7 @@ Works on Claude (`/skill-name`), Antigravity (`/skill-name`), Codex (`$skill-nam
 ## Install
 
 ```bash
-git clone <repo> skills
+git clone https://github.com/btav/skills.git
 cd skills
 ./install.sh
 ```
@@ -63,6 +63,8 @@ Use `btav-plan` for a quick implementation plan. Use `btav-spec` when you want t
 | Pi | `/skill:btav-plan <request>` | `/skill:btav-spec <request>` | `/skill:btav-deliver <plan-file-or-spec-directory>` |
 
 For a plan in the current conversation, invoke `btav-deliver` with a reference such as `use the plan above`. Delivery builds the change, runs checks, reviews the changes, and drafts PR text. Repeat the invocation with the same input to resume. You handle commits, publishing, merging, and deployment.
+
+`btav-deliver` and `btav-review-loop` need a fresh reviewer for each pass. They use subagents when the tool has them. Pi has none built in, so each reviewer runs as a separate `pi -p` process. That needs no extra package, but it needs Pi 1.0.4 or later with a model provider set up.
 
 ### Store plans and specs in Obsidian
 
