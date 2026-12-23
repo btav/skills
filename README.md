@@ -77,3 +77,7 @@ export OBSIDIAN_VAULT_PATH="$HOME/path/to/My Vault"
 Plans save as `plan.md` and specs as `product.md` and `tech.md` under `$OBSIDIAN_VAULT_PATH/btav/<project>/<change>/`. An explicit destination takes precedence. With the variable unset, plans stay in chat and specs follow the project's convention, defaulting to `docs/specs/<change>/`.
 
 To deliver a plan or specs saved in Obsidian, start in the target checkout and pass the absolute plan file or spec directory to `btav-deliver`. Quote a path containing spaces.
+
+## License
+
+[MIT](LICENSE), except for `skills/btav-unslop/references/tropes.md`. That file is adapted from [tropes.fyi](https://tropes.fyi) by [ossama.is](https://ossama.is) and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,5 +1,7 @@
 # Writing trope reference
 
+Adapted from [AI Writing Tropes to Avoid](https://tropes.fyi) by [ossama.is](https://ossama.is), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This version edits and adds to the original.
+
 Use the [Prose checklist](prose-checklist.md) for routine editing. Read only the sections needed to clarify a specific pattern; search headings such as `Negative Parallelism`, `Bold-First Bullets`, or `Dense Sentences`. The calling skill retains its task and output format. The worked example below demonstrates the standalone rewrite workflow.
 
 ## AI writing tropes to avoid
