@@ -12,9 +12,7 @@ codex_dst_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 pi_dst_dir="$HOME/.pi/agent/skills"
 agy_dst_dir="$HOME/.gemini/config/skills"
 
-force=0
 dry_run=0
-prune=1
 target=all
 
 require_src_dir() {
@@ -26,17 +24,15 @@ require_src_dir() {
 
 # parse_args <usage-fn> "$@"
 #
-# Accepts the flags common to both scripts. --force and --no-prune are only
-# meaningful to install.sh, but parsing them here keeps one arg loop.
+# Accepts the flags common to both scripts. A script with flags of its own
+# defines parse_own_arg <arg>, which returns nonzero for anything it rejects.
 parse_args() {
   local usage_fn="$1"
   shift
 
   while [ "$#" -gt 0 ]; do
     case "$1" in
-      --force) force=1 ;;
       --dry-run) dry_run=1 ;;
-      --no-prune) prune=0 ;;
       --target)
         if [ "$#" -lt 2 ]; then
           echo "--target requires one of: claude, codex, pi, agy, or all" >&2
@@ -50,7 +46,12 @@ parse_args() {
         "$usage_fn"
         exit 0
         ;;
-      *) echo "unknown arg: $1" >&2; exit 2 ;;
+      *)
+        if ! declare -F parse_own_arg >/dev/null || ! parse_own_arg "$1"; then
+          echo "unknown arg: $1" >&2
+          exit 2
+        fi
+        ;;
     esac
     shift
   done
@@ -96,17 +97,19 @@ for_each_target() {
 #
 # Removes symlinks this repo is responsible for. Sets `swept` to the count.
 #
-#   prune  broken links, plus live btav-* links whose skill no longer exists
-#          in skills/ (a renamed or deleted skill)
+#   prune  broken links into this checkout, broken btav-* links into any other
+#          (a checkout that was moved or deleted), plus live btav-* links into
+#          this checkout whose skill no longer exists in skills/
 #   all    the above, plus every link matching a skill currently in skills/
 #
+# Working links into other checkouts are left alone.
 # Only ever removes symlinks, and only the link itself -- real directories at
 # the destination (skills installed by other means) are left alone, and the
 # link target is never touched.
 sweep_target() {
   local dst_dir="$1"
   local mode="$2"
-  local entry name reason link_target
+  local entry name reason link_target ours
 
   swept=0
   [ -d "$dst_dir" ] || return 0
@@ -121,13 +124,16 @@ sweep_target() {
     link_target=$(readlink "$entry")
 
     case "$link_target" in
-      "$src_dir"/*) ;;
-      *) continue ;;
+      "$src_dir"/*) ours=1 ;;
+      *) ours=0 ;;
     esac
 
     if [ ! -e "$entry" ]; then
       # -e follows the link, so this is false exactly for broken links.
-      reason="broken -> $(readlink "$entry")"
+      [ "$ours" -eq 1 ] || [ "${name#btav-}" != "$name" ] || continue
+      reason="broken -> $link_target"
+    elif [ "$ours" -eq 0 ]; then
+      continue
     elif [ "$mode" = "all" ] && [ -d "$src_dir/$name" ]; then
       reason="installed by this repo"
     elif [ "${name#btav-}" != "$name" ] && [ ! -d "$src_dir/$name" ]; then
