@@ -1,6 +1,7 @@
 ---
 name: btav-spec
 description: Develop a product spec, then a grounded tech spec for one feature or fix through conversation. Use only when explicitly invoked.
+argument-hint: "<change or spec directory>"
 disable-model-invocation: true
 ---
 

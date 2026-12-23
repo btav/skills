@@ -1,6 +1,7 @@
 ---
 name: btav-diff
 description: Walk a diff hunk-by-hunk with a one-sentence behavior recap per hunk and an optional lens note (YAGNI / DRY / Hyrum / Demeter / premature opt / broken windows). Use only when explicitly invoked.
+argument-hint: "[PR, branch, or range]"
 disable-model-invocation: true
 ---
 
@@ -16,7 +17,7 @@ Before reading the diff, read the PR title and description (or the user's framin
 
 Read the changed files (not just the hunks) when surrounding context matters for explaining a hunk's behavior — e.g. when a hunk's effect depends on an unchanged caller, type, or schema. You don't need the whole repo, just enough to describe the hunk in behavioral terms.
 
-Skim mechanical churn (lockfiles, regenerated snapshots, formatter sweeps, identical import-path updates after a rename) and **group it into a single entry** rather than walking each hunk. The reviewer needs to know it happened, not see it ten times.
+Skim mechanical churn and **group it into a single entry per cause** rather than walking each hunk. Mechanical churn means identical import-path updates, lockfile hunks, and generated-file hunks, plus formatting and whitespace hunks that aren't the point of the PR. The reviewer needs to know it happened, not see it ten times.
 
 ## Output format
 
@@ -51,8 +52,7 @@ Rules:
 - **`#### Change` is mandatory.** Describe the *behavior change*, not the textual edit. Prefer "routes user fetches through `API_BASE_URL` instead of a hardcoded staging host" over "replaced string literal with template literal in `fetch()` call".
 - **`#### Note` is optional and capped at one sentence**, leading with the lens name (e.g. `Hyrum — callers that depend on the old return shape will break.`). At most one note per hunk; if two lenses apply, pick the one that sharpens the read most. No note is the common case.
 - **Wrap every code reference in backticks** — file paths, function/class/variable names, type names, env vars, CLI flags, line numbers (e.g. `Profile.tsx:42`).
-- **Group mechanical churn** into a single entry with no `@@` header: e.g. `### Mechanical: import path updates` followed by a `#### Change` section that names the count and the cause. Don't walk each one.
-- **Skip pure formatting / whitespace hunks** entirely unless reformatting is the point of the PR.
+- **Group mechanical churn**, as defined above, into a single entry per cause with no `@@` header: e.g. `### Mechanical: import path updates` followed by a `#### Change` section that names the count and the cause.
 
 ## Lens notes
 
@@ -71,7 +71,6 @@ Rules for notes:
 - **Don't issue prefixed comments** (`issue (blocking):`, `suggestion:`, `nitpick:`, etc.). Notes here lead with a lens name, not a severity prefix.
 - **Don't pad.** If the diff already speaks for itself, the `#### Change` body is one short sentence — sometimes just the verb plus the object. Don't restate what the `+`/`-` lines already show.
 - **Don't run the build, typechecker, linter, or tests.** Don't post anywhere. Print the walkthrough and stop.
-- **Don't walk pure formatting, whitespace, or generated-file hunks** unless reformatting is the PR's actual purpose. Skip them or roll them into one mechanical-churn entry.
 
 ## Style rules
 

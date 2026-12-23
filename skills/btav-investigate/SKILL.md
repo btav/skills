@@ -1,12 +1,13 @@
 ---
 name: btav-investigate
 description: Given a symptom (error, stack trace, failing test, unexpected behavior), trace relevant code paths and produce a structured root-cause analysis with ranked hypotheses and evidence. Use only when explicitly invoked.
+argument-hint: "<symptom>"
 disable-model-invocation: true
 ---
 
 # Investigate
 
-Trace the problem. Rank hypotheses. Show evidence. Stop before fixing.
+Trace the problem. Reproduce it when you can. Rank hypotheses. Show evidence. Stop before fixing.
 
 ## Input
 
@@ -21,15 +22,17 @@ If the symptom is ambiguous or missing, ask one short clarifying question before
 
 ## How to investigate
 
-1. **Reproduce the path.** Starting from the symptom (error site, test assertion, user-facing behavior), read the relevant source files and trace the execution path backward. Follow imports, callers, and data flow — not just the crash site.
+1. **Trace the path.** Starting from the symptom (error site, test assertion, user-facing behavior), read the relevant source files and trace the execution path backward. Follow imports, callers, and data flow — not just the crash site.
 
 2. **Scope aggressively.** Read only what the evidence trail demands. Don't scan the whole repo. If a path dead-ends (code is unreachable, unrelated to the symptom), abandon it and say so.
 
-3. **Collect evidence.** Every claim in your output must reference a specific `file:line` or concrete observation (e.g. "the env var is unset in the test harness"). No hand-waving.
+3. **Reproduce it when you can.** Run the failing test, an existing test that covers the symptom, or a command the user supplied. Read what it does first: skip anything that could overwrite tracked files or existing data, or reach a production system, and say why you skipped it. Don't edit files, install dependencies, or change configuration to get it running.
 
-4. **Generate hypotheses.** Rank by likelihood given the evidence you found. You're allowed to have one hypothesis. You're allowed to be wrong — but flag your confidence honestly.
+4. **Collect evidence.** Every claim in your output must reference a specific `file:line`, a command and its observed output, or another concrete observation (e.g. "the env var is unset in the test harness"). No hand-waving.
 
-5. **Stop before fixing.** Don't write patches, don't run tests, don't refactor. The user decides what to do with your analysis.
+5. **Generate hypotheses.** Rank by likelihood given the evidence you found. You're allowed to have one hypothesis. You're allowed to be wrong — but flag your confidence honestly.
+
+6. **Stop before fixing.** Don't write patches or refactor. The user decides what to do with your analysis.
 
 ## Output format
 
@@ -40,6 +43,7 @@ If the symptom is ambiguous or missing, ask one short clarifying question before
 ## Evidence trail
 - `path/to/file.ext:42` — <what you observed and why it matters>
 - `path/to/other.ext:17` — <what you observed>
+- `<command>` — <the observed result, or why you couldn't run it>
 - …
 
 ## Hypotheses
@@ -64,6 +68,7 @@ Evidence against / unknown:
 
 - **Evidence trail is mandatory.** No hypothesis without at least one `file:line` or concrete observation supporting it. If you can't find evidence, say "I couldn't trace this further because…" and stop.
 - **Rank hypotheses by likelihood**, most likely first. One hypothesis is fine — don't invent alternatives for symmetry.
+- **A failure you saw outranks one you inferred.** If you couldn't reproduce the symptom, say so under "Evidence against / unknown". Reproducing the symptom doesn't prove its cause; tie the output to the mechanism.
 - **Confidence is honest.** `high` = the evidence strongly supports this and you'd bet on it. `medium` = plausible but you'd want to verify one thing. `low` = possible but speculative.
 - **Cap at 3 hypotheses.** If you have more, you haven't scoped enough — re-read the evidence and prune.
 - **Don't read more than ~10 files** without finding signal. If the trail goes cold, report what you found and what you'd need (logs, runtime state, repro steps) to continue.
@@ -73,7 +78,7 @@ Evidence against / unknown:
 ## What NOT to do
 
 - Don't write patches or suggest code changes. The output is *analysis*, not *fix*.
-- Don't run the code, tests, build, or linter. You're reading and reasoning only.
+- Don't run project code beyond the reproduction in step 3: no full builds, linters, or unrelated test suites. Read-only inspection such as `git log` is fine.
 - Don't speculate beyond what the code shows. If the bug requires runtime state you can't see (env vars, DB contents, race timing), say so in "Evidence against / unknown."
 - Don't pad. If the root cause is obvious from a 2-entry evidence trail and one hypothesis, that's a valid (short) output.
 - Don't blame external dependencies without evidence. "Maybe it's a bug in React" is not a hypothesis unless you can point at a known issue.
@@ -113,6 +118,7 @@ Evidence for:
 - `db/client.ts:55` uses the value in a numeric context
 
 Evidence against / unknown:
+- Not reproduced: the failure happens only in production.
 - Haven't confirmed the exact error message in prod logs matches `TypeError: timeout.toFixed is not a function`
 
 ## Suggested next steps

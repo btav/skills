@@ -1,6 +1,7 @@
 ---
 name: btav-mode
 description: Session mode that routes work to the matching btav skill, applies a compact set of working principles, and keeps output in the house style. Use only when explicitly invoked or loaded by global instructions.
+argument-hint: "[task]"
 disable-model-invocation: true
 ---
 

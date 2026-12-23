@@ -1,6 +1,7 @@
 ---
 name: btav-plan
 description: Make a short, repository-grounded implementation plan for one change. Save it to Obsidian when configured. Use only when explicitly invoked.
+argument-hint: "<change>"
 disable-model-invocation: true
 ---
 

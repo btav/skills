@@ -1,6 +1,7 @@
 ---
 name: btav-commit-msg
 description: Generate one short Conventional Commit subject from the current changes. Use only when explicitly invoked.
+argument-hint: "[change set]"
 disable-model-invocation: true
 ---
 

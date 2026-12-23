@@ -1,6 +1,7 @@
 ---
 name: btav-review-loop
 description: Run a bounded review-and-fix loop over a diff / branch / PR with fresh `btav-review` passes and focused verification. Fix concrete findings locally, stop after two consecutive clean reviews or a loop stop condition, and report review and verification outcomes separately. Use only when explicitly invoked.
+argument-hint: "[PR, branch, or range]"
 disable-model-invocation: true
 ---
 
@@ -28,7 +29,7 @@ Do not review only the latest fix hunk. Do not switch anchors mid-loop.
 
 ## Verification
 
-The parent agent runs checks. Reviewer subagents remain read-only under `btav-review`.
+The parent agent runs checks. Reviewers remain read-only under `btav-review`.
 
 - **Choose focused existing checks.** Read applicable repository instructions, manifests, and CI configuration for commands covering the reviewed behavior. Follow required checks; broaden beyond focused checks only when needed to cover the change.
 - **Establish a baseline when practical.** Run a relevant check or reproduction before editing to distinguish existing failures from regressions. Attribute a failure only when the evidence supports it; otherwise mark its cause unknown.
@@ -43,7 +44,7 @@ Use fresh review passes. Don't trust your own prior review text as proof that th
 
 ### 1. Launch a fresh reviewer
 
-When subagents are available, start a fresh subagent and have it use `btav-review` on the current change set.
+When subagents are available, start a fresh subagent and have it use `btav-review` on the current change set. Otherwise, use a [separate reviewer process](#without-subagents).
 
 Prompt shape:
 
@@ -51,13 +52,31 @@ Prompt shape:
 Use the `btav-review` skill at <path> to review the full cumulative local change set against the fixed commit <review-anchor>. Include the original changes, all fixes made in this loop, staged and unstaged changes, and non-ignored untracked files. Return only the review.
 ```
 
-Give the subagent the original goal and minimum necessary context. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
+Give the reviewer the original goal and minimum necessary context. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
 
 After you have consumed a completed reviewer result, close or release that reviewer subagent before starting another pass when the runtime supports it.
 
-If fresh subagents are not available, stop and tell the user that `btav-review-loop` requires fresh review passes to preserve cleared-context validation.
+An error, an empty reply, or a reply without a verdict line is not a pass and doesn't count toward the total. Fix the launch if you can and retry it once. If a subagent fails again, use a [separate reviewer process](#without-subagents). If that process also fails twice, treat fresh reviewers as unavailable.
 
-If the user explicitly asks to continue without subagents, you may run at most one degraded same-agent review/fix pass. After that pass, stop and explicitly say the result was not validated by fresh subagents. Degraded passes do not count toward the two-clean-pass exit rule and do not start a degraded loop.
+#### Without subagents
+
+Run each reviewer as a separate, non-interactive process of the current tool, with a new session and read-only tools. It counts as a fresh pass, and every other rule in this skill applies to it.
+
+A read-only reviewer can't run Git. Before each pass, write two temporary files outside the checkout: the prompt above plus the path to the diff, and the diff itself. The diff covers everything in the review scope since the review anchor, with non-ignored untracked files shown as additions. Building the diff must not stage files.
+
+In Pi, run this from the repository root:
+
+```bash
+pi -p --no-session --no-mcp --tools read,grep,find,ls "$(cat "$prompt_file")" < /dev/null
+```
+
+The new process uses Pi's default model. If this session uses a different one, add matching `--provider` and `--model` flags.
+
+#### Without any fresh reviewer
+
+If neither option works, stop and tell the user that `btav-review-loop` requires fresh review passes to preserve cleared-context validation.
+
+If the user explicitly asks to continue anyway, you may run at most one degraded same-agent review/fix pass. After that pass, stop and explicitly say the result was not validated by a fresh reviewer. Degraded passes do not count toward the two-clean-pass exit rule and do not start a degraded loop.
 
 ### 2. Parse the findings
 
@@ -136,7 +155,7 @@ When a calling workflow supplies recovery state for an interrupted loop, retain 
 - any edits to the reviewed change set: reset clean-pass count to `0`
 - clean pass: increment clean-pass count by `1`
 - initialize total-pass count to `0` before the first review
-- every fresh reviewer output, including the initial review, increments total-pass count by `1`
+- every completed fresh review, including the initial review, increments total-pass count by `1`
 
 After each pass, apply the stop conditions before making fixes or launching another reviewer. If pass six is the second consecutive clean pass, count it as a clean review outcome. At six consumed passes, never launch another reviewer, including on resume. If none of the stop conditions applies and the clean-pass count is `1`, launch the next reviewer without making edits.
 
@@ -146,6 +165,7 @@ Stop the loop when any of these is true:
 
 - two consecutive fresh review passes are clean
 - total review passes reach `6`
+- fresh reviewers are unavailable and the user hasn't asked for a degraded pass
 - a single degraded review/fix pass has completed
 - the latest review is question-only
 - the remaining findings can't be verified from the code with reasonable confidence
@@ -154,7 +174,7 @@ Stop the loop when any of these is true:
 
 When stopping due to uncertainty, show the unresolved findings and what blocked resolution.
 
-If the loop stops in degraded mode, explicitly say the review was not validated by fresh subagents.
+If the loop stops in degraded mode, explicitly say the review was not validated by a fresh reviewer.
 
 Two clean reviews establish only the review outcome. Report verified success only after two consecutive clean fresh reviews, with no unresolved actionable findings and either passing verification of the final working diff or an explanation that verification is not applicable. Reaching the pass limit without two clean reviews is not success; failed or missing verification also prevents verified success.
 
@@ -170,7 +190,7 @@ During the loop:
 At the end:
 
 - summarize the fixes made
-- state the review outcome: two clean fresh passes, unresolved findings/questions, pass limit reached, or degraded review
+- state the review outcome: two clean fresh passes, unresolved findings/questions, pass limit reached, fresh reviewers unavailable, or degraded review
 - state verification separately: `passed`, `failed`, `incomplete`, or `not applicable`, with commands or reproductions, observed results, and remaining gaps
 - show unresolved findings and their stable IDs when resolution is needed; keep the internal ledger and rejected findings out of the report
 - don't print scratchpad reasoning

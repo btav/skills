@@ -1,6 +1,7 @@
 ---
 name: btav-plain
 description: Check a document against the four ISO 24495-1 plain language principles. Reports findings anchored to the text; rewrites only on request. Use only when explicitly invoked.
+argument-hint: "<file or text> [--rewrite]"
 disable-model-invocation: true
 ---
 

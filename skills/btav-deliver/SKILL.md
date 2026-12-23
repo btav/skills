@@ -1,6 +1,7 @@
 ---
 name: btav-deliver
 description: Implement one change from a ready plan or paired product and tech specs, verify acceptance, run bounded review, and hand back local changes. Use only when explicitly invoked.
+argument-hint: "<plan file or spec directory>"
 disable-model-invocation: true
 ---
 
@@ -24,7 +25,7 @@ Require a Git checkout and a valid review base. Read [Shared diff selection](../
 
 Check that the approach still fits the current repository. Explain stale assumptions and resolve material departures with the user before editing. Record small implementation adjustments and their rationale.
 
-Check that this session can launch fresh reviewers before editing code. If they are unavailable, report that prerequisite and stop before implementation.
+Check that this session can launch fresh reviewers before editing code, either as subagents or as the separate process described in [btav-review-loop](../btav-review-loop/SKILL.md). If neither is available, report that prerequisite and stop before implementation.
 
 Read [Progress and recovery](references/progress.md), then load or create the local task record in the target checkout. If only that write is blocked, report that no resume record was saved and continue.
 

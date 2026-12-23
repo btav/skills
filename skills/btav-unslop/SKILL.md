@@ -1,6 +1,7 @@
 ---
 name: btav-unslop
 description: Improve pasted prose while preserving tone. Keep it simple, restructure only when required, and scrub AI writing tropes. Use only when explicitly invoked.
+argument-hint: "<text>"
 disable-model-invocation: true
 ---
 
