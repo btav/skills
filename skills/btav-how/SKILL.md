@@ -1,6 +1,7 @@
 ---
 name: btav-how
 description: Explain how a feature or subsystem works with a structured walkthrough (Overview, Key concepts, How it works, Where things live, Gotchas), every claim anchored to file:line references. Use only when explicitly invoked.
+argument-hint: "<feature or subsystem>"
 disable-model-invocation: true
 ---
 

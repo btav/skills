@@ -1,6 +1,7 @@
 ---
 name: btav-blast
 description: Map what a change could break beyond the diff, including stale assumptions in older PRs or branches. Rank affected callers, contracts, and behaviors by risk with honest evidence levels. Analysis only. Use only when explicitly invoked.
+argument-hint: "[PR, branch, or range]"
 disable-model-invocation: true
 ---
 

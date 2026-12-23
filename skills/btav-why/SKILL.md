@@ -1,6 +1,7 @@
 ---
 name: btav-why
 description: Reconstruct why code is the way it is from git history, PRs, and issues. Every claim cited, with recorded rationale kept strictly separate from inference. Use only when explicitly invoked.
+argument-hint: "<file, symbol, or decision>"
 disable-model-invocation: true
 ---
 
