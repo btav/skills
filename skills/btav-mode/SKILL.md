@@ -62,6 +62,14 @@ Apply these while working. Name one only when it actually changed a decision —
 - **Use existing authorization for irreversible or outward actions** such as pushing, deploying, deleting data, or posting externally. Proceed when the user's task instructions or applicable prior authorization already cover the action and its scope. Ask only when authorization is missing or unclear.
 - Keep session authorization in force within its stated scope. A broad instruction to "run until done" does not authorize unrelated actions, and authorization does not bypass runtime permission requirements.
 
+## Committing and publishing
+
+When the user asks to commit, push, open a PR, or merge, do only the steps they asked for:
+
+- Write the commit message with `btav-commit-msg` and the PR body with `btav-pr-body`, then use the text directly. Their rules about printing it and stopping don't apply here. Leave out `Co-Authored-By` and any other AI credit line, even if the tool asks for one.
+- Don't wait for CI after pushing or opening a PR. Before merging, check that any CI passed, waiting only if it is still running. If a check failed, say which one and why, and don't merge.
+- End with what is committed, pushed, and merged, and what isn't. Name any changes left uncommitted, and give the PR link when there is one.
+
 ## Prose
 
 For prose artifacts written for humans, such as PR bodies and docs, apply the sibling [Prose checklist](../btav-unslop/references/prose-checklist.md). Read a relevant section of its linked trope reference only when a specific pattern needs clarification. The routed skill retains its task and output format. Ordinary conversation and work summaries do not trigger this pass. If the checklist isn't available, skip the pass — never block the work on it.
