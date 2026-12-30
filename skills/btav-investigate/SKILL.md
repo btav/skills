@@ -26,7 +26,7 @@ If the symptom is ambiguous or missing, ask one short clarifying question before
 
 2. **Scope aggressively.** Read only what the evidence trail demands. Don't scan the whole repo. If a path dead-ends (code is unreachable, unrelated to the symptom), abandon it and say so.
 
-3. **Reproduce it when you can.** Run the failing test, an existing test that covers the symptom, or a command the user supplied. Read what it does first: skip anything that could overwrite tracked files or existing data, or reach a production system, and say why you skipped it. If nothing existing covers the symptom, write a throwaway script in a temporary folder outside the checkout that runs the project's code and shows the exact symptom, under the same limits. Don't edit files in the checkout, install dependencies, or change configuration to get it running.
+3. **Reproduce it when you can.** Run the failing test, an existing test that covers the symptom, or a command the user supplied. Read what it does first: skip anything that could overwrite tracked files or existing data, or reach a production system, and say why you skipped it. If nothing existing covers the symptom, or you had to skip what does, write a throwaway script in a temporary folder outside the checkout that runs the project's code and shows the exact symptom, under the same limits. Don't edit files in the checkout, install dependencies, or change configuration to get it running.
 
 4. **Collect evidence.** Replace passwords, tokens, keys, and personal data with `<REDACTED>` in anything you quote. Every claim in your output must reference a specific `file:line`, a command and its observed output, or another concrete observation (e.g. "the env var is unset in the test harness"). No hand-waving.
 
@@ -48,7 +48,7 @@ If the symptom is ambiguous or missing, ask one short clarifying question before
 
 ## Hypotheses
 
-### 1. <short name> (confidence: high | medium | low)
+### 1. <short name> (confidence: high | medium | low | refuted)
 <2–3 sentences explaining the mechanism — how this cause produces the observed symptom.>
 
 Prediction: <if this is the cause, this check shows this result> (confirmed | refuted | untested)
@@ -71,7 +71,7 @@ Evidence against / unknown:
 - **Evidence trail is mandatory.** No hypothesis without at least one `file:line` or concrete observation supporting it. If you can't find evidence, say "I couldn't trace this further because…" and stop.
 - **Rank hypotheses by likelihood**, most likely first. One hypothesis is fine — don't invent alternatives for symmetry.
 - **A failure you saw outranks one you inferred.** If you couldn't reproduce the symptom, say so under "Evidence against / unknown". Reproducing the symptom doesn't prove its cause; tie the output to the mechanism.
-- **Confidence is honest.** `high` = its prediction was confirmed, or the code allows no other explanation. `medium` = plausible but you'd want to verify one thing. `low` = possible but speculative.
+- **Confidence is honest.** `high` = its prediction was confirmed, or the code allows no other explanation. `medium` = plausible but you'd want to verify one thing. `low` = possible but speculative. If a check rules a hypothesis out, write `refuted` instead and list it last.
 - **Cap at 3 hypotheses.** If you have more, you haven't scoped enough — re-read the evidence and prune.
 - **Don't read more than ~10 files** without finding signal. If the trail goes cold, report what you found and what you'd need (logs, runtime state, repro steps) to continue.
 - **Wrap every code reference in backticks** — file paths, function names, variables, line numbers.
@@ -123,9 +123,9 @@ Evidence for:
 
 Evidence against / unknown:
 - Not reproduced: a local run would need a database this checkout doesn't have.
-- The driver's handling of a string timeout wasn't checked.
+- The driver's handling of a string timeout wasn't checked: its package isn't installed in this checkout.
 
 ## Suggested next steps
 - Check the production error log for the exception raised at `db/client.ts:55`.
-- Read the installed pg driver's `timeout` handling: whether it accepts `5s` or requires a number of milliseconds.
+- Read the `timeout` handling in the pg driver version production uses: whether it accepts `5s` or requires a number of milliseconds.
 ````
