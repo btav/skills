@@ -1,7 +1,7 @@
 ---
 name: btav-review-loop
 description: Run a bounded review-and-fix loop over a diff / branch / PR with fresh `btav-review` passes and focused verification. Fix concrete findings locally, stop after two consecutive clean reviews or a loop stop condition, and report review and verification outcomes separately. Use only when explicitly invoked.
-argument-hint: "[PR, branch, or range]"
+argument-hint: "[PR, branch, or range] [spec or plan]"
 disable-model-invocation: true
 ---
 
@@ -13,7 +13,7 @@ Run a fresh reviewer. Fix what is real. Verify affected behavior and re-review w
 
 Read [Shared diff selection](../btav-review/references/diff-selection.md) before choosing the source and base. Apply its review-loop anchor rules so every pass includes the full cumulative local changes and non-ignored untracked files.
 
-Before starting, read the PR title and description or the user's framing. Authorial intent matters for distinguishing intentional changes from accidental regression.
+Before starting, read the PR title and description or the user's framing. Authorial intent matters for distinguishing intentional changes from accidental regression. Also read any spec or plan the user or calling skill supplies, or that the PR links.
 
 This skill fixes code locally. If the user names a PR URL or number, resolve it to a local writable checkout before starting the loop. If you can't access the PR branch locally, stop and ask the user to check out the branch or point you at a writable repo.
 
@@ -49,10 +49,10 @@ When subagents are available, start a fresh subagent and have it use `btav-revie
 Prompt shape:
 
 ```text
-Use the `btav-review` skill at <path> to review the full cumulative local change set against the fixed commit <review-anchor>. Include the original changes, all fixes made in this loop, staged and unstaged changes, and non-ignored untracked files. Return only the review.
+Use the `btav-review` skill at <path> to review the full cumulative local change set against the fixed commit <review-anchor>. Include the original changes, all fixes made in this loop, staged and unstaged changes, and non-ignored untracked files. Check it against the spec at <absolute paths>. Return only the review.
 ```
 
-Give the reviewer the original goal and minimum necessary context. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
+Give the reviewer the original goal, the spec or plan, and minimum necessary context. Pass file paths when the spec is saved and the agreed text when it exists only in chat; leave the spec sentence out when there is none. Include any departure from the spec that the user approved. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
 
 After you have consumed a completed reviewer result, close or release that reviewer subagent before starting another pass when the runtime supports it.
 
@@ -136,7 +136,7 @@ Prefer:
 - small local refactors when they make the invariant obvious
 - updating or adding the smallest nearby regression test when it directly locks in the fix
 
-Don't create speculative cleanups unrelated to the finding.
+Don't create speculative cleanups unrelated to the finding. Never edit the spec to settle a finding. If the spec itself looks wrong, stop and ask the user.
 
 ### 5. Verify and re-review
 

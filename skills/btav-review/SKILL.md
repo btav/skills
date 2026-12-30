@@ -1,7 +1,7 @@
 ---
 name: btav-review
 description: Review a diff / branch / PR with a bullet summary of every changed file, clear code locations, plain explanations of problems, and suggested fixes shown in small diffs, using Conventional Comments prefixes and a final verdict line. Use only when explicitly invoked.
-argument-hint: "[PR, branch, or range]"
+argument-hint: "[PR, branch, or range] [spec or plan]"
 disable-model-invocation: true
 ---
 
@@ -15,6 +15,8 @@ Read [Shared diff selection](references/diff-selection.md) before choosing the s
 
 Before reading the diff, read the PR title and description (or the user's framing if it's a local diff). Authorial intent — what the PR claims to do — is what lets you distinguish intentional from accidental changes. Skim mechanical churn (cache-key bumps, lockfiles, regenerated snapshots) once and don't re-flag it.
 
+If the user or calling skill supplies a written spec or plan, or the PR links one, read it before the diff and check the part this change sets out to deliver. If you can't read it, say so on the line above the verdict. A PR description or one-line goal is intent, not a spec.
+
 Read the changed files (not just the hunks) when surrounding context matters for judging an issue. You don't need the whole repo — just enough to be sure a flagged issue is real. If the diff forks or mirrors an existing implementation (parallel bundler configs, host-config variants, sibling adapters), spot-check the canonical version before flagging anything as a "novel" bug or convention violation. Patterns shared with established code are not novel — flag the *delta*, not the inherited shape.
 
 ## What to look for
@@ -24,6 +26,7 @@ In rough priority order:
 - **Bugs** — wrong logic, off-by-one, broken control flow, race conditions, null/undefined that will be dereferenced, wrong API endpoints, leaked credentials, data-loss risks.
 - **Regressions** — behavior changes that look unintentional given the diff's stated purpose.
 - **Security** — injection, auth bypass, unsafe deserialization, secrets in code.
+- **Spec mismatches** — only with a written spec: a requirement that is missing, partly done, or done differently, or behavior the spec rules out. These are blocking. Quote the spec line in `Problem:`.
 - **Project conventions** — read applicable `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` files (root and any in modified directories) and call out clear violations. Don't invent conventions the project doesn't actually have.
 - **Clarity** — only when a small change makes the code obviously easier to read. Bias toward leaving working code alone.
 - **Obvious over-engineering introduced by this diff** — only when a smaller replacement is locally provable. Prefer `suggestion:` unless the extra complexity causes a real bug, regression, or convention violation.
