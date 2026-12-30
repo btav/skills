@@ -7,60 +7,54 @@ disable-model-invocation: true
 
 # Review loop
 
-Run a fresh reviewer. Fix what is real. Verify affected behavior and re-review with cleared context. Prefer exiting after two consecutive clean fresh reviews, but stop earlier when an explicit loop stop condition is reached. Review agreement and observed verification are separate results.
+Run a fresh reviewer, fix what is real, verify it, and review again with cleared context. The goal is two consecutive clean reviews within six passes. Reviewer agreement and observed verification are separate results; neither proves the other.
 
 ## What to review
 
-Read [Shared diff selection](../btav-review/references/diff-selection.md) before choosing the source and base. Apply its review-loop anchor rules so every pass includes the full cumulative local changes and non-ignored untracked files.
+Read [Shared diff selection](../btav-review/references/diff-selection.md) before choosing the source and base. Follow its **Review-loop anchor** section: resolve the anchor commit once, keep it for the whole loop, and have every pass cover the full cumulative change set, including untracked files and earlier fixes.
 
-Before starting, read the PR title and description or the user's framing. Authorial intent matters for distinguishing intentional changes from accidental regression. Also read any spec or plan the user or calling skill supplies, or that the PR links. If you can't read it, stop and ask the user for its text.
+Read the PR title and description or the user's framing first, plus any spec or plan the user or calling skill supplies, or that the PR links. If you can't read the spec, stop and ask the user for its text. Intent is what separates a deliberate change from an accidental regression.
 
-This skill fixes code locally. If the user names a PR URL or number, resolve it to a local writable checkout before starting the loop. If you can't access the PR branch locally, stop and ask the user to check out the branch or point you at a writable repo.
+This skill fixes code locally. If the user names a PR, resolve it to a local writable checkout first. If you can't, stop and ask the user to check out the branch.
 
-Skim mechanical churn once and group it. Don't spend loop budget on lockfiles, generated files, formatter sweeps, or repeated import-path updates unless they are the point of the change.
-
-## Review anchor
-
-Resolve the review anchor once at loop start and keep it fixed for the rest of the loop. Every review and re-review must cover the full cumulative change set against that same anchor.
-
-Use the shared guide's **Review-loop anchor** section to resolve the commit ID and build each diff. A PR uses its actual target branch; every pass also inspects untracked files, including files added by fixes.
-
-Do not review only the latest fix hunk. Do not switch anchors mid-loop.
+Skim lockfiles, generated files, formatter sweeps, and repeated import updates once. Don't spend passes on them unless they are the point of the change.
 
 ## Verification
 
-The parent agent runs checks. Reviewers remain read-only under `btav-review`.
+You run the checks. Reviewers stay read-only under `btav-review`.
 
-- **Choose focused existing checks.** Read applicable repository instructions, manifests, and CI configuration for commands covering the reviewed behavior. Follow required checks; broaden beyond focused checks only when needed to cover the change.
-- **Establish a baseline when practical.** Run a relevant check or reproduction before editing to distinguish existing failures from regressions. Attribute a failure only when the evidence supports it; otherwise mark its cause unknown.
-- **Verify each behavioral fix.** Rerun affected checks before the next fresh review. Prefer reproducing the reported failure, then observing it pass. For runtime or UI behavior, use a direct reproduction when available and say what unit or mocked tests leave unverified. Add a focused regression test when it locks in the fix using the repository's existing test setup.
-- **Keep evidence current.** Record the command or reproduction, observed result, and the cumulative working diff it covered. Later edits affecting that behavior invalidate its verification. `HEAD` alone does not identify uncommitted changes; rerun affected checks before the final report.
-- **Handle failures within scope.** Confirmed regressions are actionable even if a reviewer approves. Fix them within the original goal and reset the clean-pass count after edits. Record unrelated or environmental failures without turning the loop into a repair of the whole repository.
-- **Report gaps honestly.** A failed check is `failed`; an unavailable or inconclusive check is `incomplete`. If no relevant check can run, finish the bounded reviews and report the gap. Use `not applicable` only when executable verification does not apply, such as a prose-only change, and explain why.
+- **Choose focused existing checks.** Read repository instructions, manifests, and CI configuration for commands covering the reviewed behavior. Run the required ones; broaden only when needed to cover the change.
+- **Establish a baseline when practical.** Run a relevant check before editing to separate existing failures from regressions. If the evidence doesn't show the cause, call it unknown.
+- **Verify each behavioral fix** before the next review. Prefer reproducing the failure, then watching it pass. For runtime or UI behavior, reproduce it directly when you can, and say what unit or mocked tests leave unverified.
+- **Keep evidence current.** Record the command, its result, and the working diff it covered. Later edits to that behavior invalidate it, and `HEAD` alone doesn't identify uncommitted changes. Rerun affected checks before the final report.
+- **Handle failures within scope.** A confirmed regression is actionable even if a reviewer approves. Record unrelated or environmental failures without repairing the whole repository.
+- **Report gaps honestly.** A failed check is `failed`; an unavailable or inconclusive one is `incomplete`. If no relevant check can run, finish the reviews and report the gap. Use `not applicable` only when executable checks don't apply to the change, such as a prose-only change, and say why.
 
 ## Core loop
 
-Use fresh review passes. Don't trust your own prior review text as proof that the code is now correct.
-
 ### 1. Launch a fresh reviewer
 
-When subagents are available, start a fresh subagent and have it use `btav-review` on the current change set. Otherwise, use a [separate reviewer process](#without-subagents).
-
-Prompt shape:
+Start a fresh subagent and have it use `btav-review` on the current change set. If the tool has no subagents, use a [separate reviewer process](#without-subagents).
 
 ```text
 Use the `btav-review` skill at <path> to review the full cumulative local change set against the fixed commit <review-anchor>. Include the original changes, all fixes made in this loop, staged and unstaged changes, and non-ignored untracked files. Check it against the spec at <absolute paths>. Return only the review.
 ```
 
-Give the reviewer the original goal, the spec or plan, and minimum necessary context. Pass file paths when the spec is saved locally. Otherwise, such as for a web link or a plan in chat, include its text. Leave the spec sentence out when there is none. Include any departure from the spec that the user approved. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
+Give the reviewer:
 
-After you have consumed a completed reviewer result, close or release that reviewer subagent before starting another pass when the runtime supports it.
+- the original goal
+- the task scope, when the user or calling skill sets one, naming any unrelated local work to leave out
+- the spec or plan: file paths when it is saved locally, otherwise its text, such as for a web link or a plan in chat. Leave the spec sentence out when there is none
+- departures from the spec that the user approved, and settled questions with their sources
+- observed check results, if useful
 
-An error, an empty reply, or a reply without a verdict line is not a pass and doesn't count toward the total. Fix the launch if you can and retry it once. If a subagent fails again, use a [separate reviewer process](#without-subagents). If that process also fails twice, treat fresh reviewers as unavailable.
+Don't pass on suspected bugs, intended fixes, the ledger, or earlier conclusions. Don't edit scoped files while the reviewer runs. Close a finished reviewer before starting another when the runtime supports it.
+
+An error, an empty reply, or a reply without a verdict line is not a pass and doesn't count toward the total. Fix the launch if you can and retry once. If a subagent fails again, use a separate process. If that also fails twice, treat fresh reviewers as unavailable.
 
 #### Without subagents
 
-Run each reviewer as a separate, non-interactive process of the current tool, with a new session and read-only tools. It counts as a fresh pass, and every other rule in this skill applies to it.
+Run each reviewer as a separate, non-interactive process of the current tool, with a new session and read-only tools. It counts as a fresh pass.
 
 A read-only reviewer can't run Git. Before each pass, write two temporary files outside the checkout: the prompt above plus the path to the diff, and the diff itself. The diff covers everything in the review scope since the review anchor, with non-ignored untracked files shown as additions. Building the diff must not stage files.
 
@@ -74,143 +68,78 @@ The new process uses Pi's default model. If this session uses a different one, a
 
 #### Without any fresh reviewer
 
-If neither option works, stop and tell the user that `btav-review-loop` requires fresh review passes to preserve cleared-context validation.
+Stop and tell the user that this skill needs fresh reviewers. If they explicitly ask to continue anyway, run at most one same-agent review and fix pass, then stop and say that no fresh reviewer validated the result. That pass never counts as clean.
 
-If the user explicitly asks to continue anyway, you may run at most one degraded same-agent review/fix pass. After that pass, stop and explicitly say the result was not validated by a fresh reviewer. Degraded passes do not count toward the two-clean-pass exit rule and do not start a degraded loop.
+### 2. Sort the review
 
-### 2. Parse the findings
+**Findings.** In passes 1 to 3, every `issue` is actionable, blocking or not. A `suggestion:` is actionable only when it clearly prevents a bug, regression, or convention violation and the fix is locally provable. From pass 4 on, only `issue (blocking):` and confirmed verification failures are actionable; list the rest as follow-ups. Never act on `nitpick:` or `praise:`.
 
-Treat these as actionable by default:
+**Questions.** Look for the answer in the code, the spec, the PR, and what the user has already said.
 
-- `issue (blocking):`
-- `issue (non-blocking):`
+- **Answered:** note the source. Your own judgment is not a source, and the changed code can't show that a change was intended. If the answer shows a defect, decide whether it is blocking and sort it with the findings above; otherwise the question is settled.
+- **Not answered, and the answer could change the code:** the question is open. Fix any actionable findings first, then stop and ask.
+- **Not answered, but no answer would change the code:** list it as a follow-up.
 
-Treat these as conditionally actionable:
-
-- `suggestion:` only when it clearly prevents a bug, regression, or concrete convention violation and the fix is locally provable
-
-Treat these as non-fixable by default:
-
-- `nitpick:`
-- `question:`
-- `praise:`
-
-A clean pass is a review with no actionable findings that does not hit the question-only stop condition. Determine this from the findings section, ignoring file-summary bullets and `praise:` for loop control.
-
-If the review has no findings and ends with:
-
-```text
-Verdict: approve — no issues found.
-```
-
-that is a clean pass, including when it starts with a file summary or reports no changed files. Do not require the entire review output to match the verdict line.
+A **clean pass** has no actionable findings and no open questions. Follow-ups, settled questions, and the file summary don't affect it.
 
 A review that says it couldn't read the spec is never a clean pass. Fix how you supplied the spec before the next pass. If you can't, stop and report that the change wasn't checked against it.
 
-A review is question-only when it has a `question:` and no actionable findings remain, even if it also has nitpicks or other non-actionable comments. Stop and show the questions to the user before awarding any clean-pass credit.
+Keep a short ledger in session notes, not a repository file. Give each distinct defect a stable ID with its location, status (`open`, `fixed`, `disagreed`, or `deferred`), evidence, and fix attempts. Merge repeat reports under the same ID, even when the wording or line numbers change, and keep the attempt count.
 
-Keep a compact finding ledger in session notes, not a new repository file. Give each distinct defect a stable ID and track its location, disposition (`open`, `fixed`, `disagreed`, or `deferred`), supporting evidence, and fix attempts. Merge duplicate reports under that ID even when wording or line numbers change. A repeat of the same defect keeps its attempt count; a claimed fix needs current verification and fresh review. Deferred actionable findings remain unresolved.
+### 3. Confirm before fixing
 
-### 3. Verify before fixing
+For each actionable finding, and each `issue` you will list as a follow-up, read the file and surrounding code, trace at least one real call path when correctness depends on reachability, and drop anything the code doesn't support. False positives are worse than missed nits.
 
-Don't blindly patch from the review text alone.
-
-For each actionable finding:
-
-- read the referenced file and surrounding code
-- trace at least one real call path when correctness depends on reachability
-- confirm the finding is real
-- drop anything not supported by the code
-- merge duplicate findings before editing
-
-False positives are worse than missed nits.
-
-If verification eliminates all actionable findings, do not treat the prior reviewer output as a clean pass. Launch a fresh reviewer pass without making edits.
+If that removes every actionable finding, the pass still isn't clean. Unless a [stop condition](#stop-conditions) applies, launch another reviewer without editing.
 
 ### 4. Fix the real findings
 
-Apply the smallest correct fix at the ownership boundary where the bug belongs.
+Check the [stop conditions](#stop-conditions) before editing. After pass 6, report the findings instead of fixing them, because no reviewer would see the fix.
 
-Prefer:
+Apply the smallest correct fix where the bug belongs. Prefer root causes over symptom guards, and preserve public behavior unless the change is meant to break it. Add the smallest nearby regression test when it locks in the fix using the repository's existing test setup. Leave unrelated cleanup alone.
 
-- root-cause fixes over symptom-only guards
-- preserving expected public behavior unless the change is intentionally breaking
-- small local refactors when they make the invariant obvious
-- updating or adding the smallest nearby regression test when it directly locks in the fix
+Never edit the spec to settle a finding. If the spec itself looks wrong, stop and ask the user.
 
-Don't create speculative cleanups unrelated to the finding. Never edit the spec to settle a finding. If the spec itself looks wrong, stop and ask the user.
+### 5. Verify and repeat
 
-### 5. Verify and re-review
+Run affected checks, update the ledger, and check the stop conditions again before launching another reviewer. Count as you go:
 
-After fixing, run affected checks and update the ledger, then launch a new fresh reviewer pass against the updated diff. Carry confirmed verification failures as open findings; a clean reviewer response does not dismiss them.
+- **Total passes:** add 1 for every completed fresh review, including the first.
+- **Clean passes in a row:** add 1 for a clean pass. Reset to 0 after any pass that isn't clean, and after any edit to the reviewed change set.
 
-Every re-review must use the same review anchor chosen at loop start. Review the full cumulative change set, not only the most recent edits.
+After one clean pass, launch the next reviewer without editing.
 
-Do not start a degraded re-review loop. If you are in degraded mode, stop after the single degraded review/fix pass.
-
-Track consecutive clean passes:
-
-When a calling workflow supplies recovery state for an interrupted loop, retain its fixed anchor, consumed total-pass count, and finding-attempt counts rather than initializing them again. Retain clean-pass credit only when the reviewed state is confirmed unchanged. If recovery state is uncertain, stop and report the gap; do not invent remaining budget. A terminal stop is not automatically a new loop. The initial values below apply to a new attempt.
-
-- initialize clean-pass count to `0` before the first review
-- actionable findings found: reset clean-pass count to `0`
-- any edits to the reviewed change set: reset clean-pass count to `0`
-- clean pass: increment clean-pass count by `1`
-- initialize total-pass count to `0` before the first review
-- every completed fresh review, including the initial review, increments total-pass count by `1`
-
-After each pass, apply the stop conditions before making fixes or launching another reviewer. If pass six is the second consecutive clean pass, count it as a clean review outcome. At six consumed passes, never launch another reviewer, including on resume. If none of the stop conditions applies and the clean-pass count is `1`, launch the next reviewer without making edits.
+When a calling skill supplies recovery state for an interrupted loop, keep its anchor, total passes, fix attempts, follow-ups, and settled questions. Keep clean-pass credit only when the reviewed state is confirmed unchanged. If the recovery state itself, such as the pass count, is uncertain, stop and report the gap instead of inventing remaining budget. A loop that already stopped doesn't restart on its own.
 
 ## Stop conditions
 
-Stop the loop when any of these is true:
+Stop when any of these is true:
 
-- two consecutive fresh review passes are clean
-- total review passes reach `6`
-- fresh reviewers are unavailable and the user hasn't asked for a degraded pass
-- a single degraded review/fix pass has completed
-- the latest review is question-only
-- the spec can't be read, or it looks wrong and needs the user's decision
-- the remaining findings can't be verified from the code with reasonable confidence
+- two consecutive fresh reviews are clean, including when the second is pass 6
+- six passes are used, including across a resume
+- no fresh reviewer is available and the user hasn't asked for a same-agent pass, or that single pass is done
+- an open question remains after the actionable findings are fixed
+- the spec can't be read and you can't supply it another way, or it looks wrong and needs the user's decision
+- the remaining findings can't be confirmed from the code with reasonable confidence
 - the same finding survives two fix attempts without a clear next move
-- a confirmed verification failure cannot be fixed within the task's scope or available environment
+- a confirmed verification failure can't be fixed within the task's scope or environment
 
-When stopping due to uncertainty, show the unresolved findings and what blocked resolution.
-
-If the loop stops in degraded mode, explicitly say the review was not validated by a fresh reviewer.
-
-Two clean reviews establish only the review outcome. Report verified success only after two consecutive clean fresh reviews, with no unresolved actionable findings and either passing verification of the final working diff or an explanation that verification is not applicable. Reaching the pass limit without two clean reviews is not success; failed or missing verification also prevents verified success.
+Report verified success only after two consecutive clean fresh reviews, with no unresolved actionable findings and either passing verification of the final diff or a reason it doesn't apply.
 
 ## Output
 
-During the loop:
+During the loop, briefly say what each review found, what you fixed, the clean-pass count, and any change in check results.
 
-- briefly summarize what the latest review found
-- briefly summarize what you fixed
-- briefly note whether the clean-pass counter is `0`, `1`, or `2`
-- note relevant check results or verification gaps when they change
+At the end, report:
 
-At the end:
+- the fixes made, naming any that no reviewer has seen
+- the review outcome: two clean passes, unresolved findings, open questions, pass limit reached, or no fresh reviewer
+- verification separately: `passed`, `failed`, `incomplete`, or `not applicable`, with commands, results, and gaps
+- unresolved findings with their IDs, and what blocked them
+- follow-ups you didn't fix, and settled questions with their sources
 
-- summarize the fixes made
-- state the review outcome: two clean fresh passes, unresolved findings/questions, pass limit reached, fresh reviewers unavailable, or degraded review
-- state verification separately: `passed`, `failed`, `incomplete`, or `not applicable`, with commands or reproductions, observed results, and remaining gaps
-- show unresolved findings and their stable IDs when resolution is needed; keep the internal ledger and rejected findings out of the report
-- don't print scratchpad reasoning
+Keep the ledger, rejected findings, and scratch reasoning out of the report.
 
 ## Safety rules
 
-- Do not stage files.
-- Do not create commits.
-- Do not amend commits.
-- Do not push.
-- Do not open, edit, comment on, approve, merge, or close PRs or issues.
-- Do not change GitHub state in any way.
-- The user will handle commits manually.
-
-## What NOT to do
-
-- Don't trust a single review pass as final proof.
-- Don't use stale findings after the code has changed; re-review from fresh context.
-- Don't keep looping on praise or subjective stylistic comments.
-- Don't treat reviewer approval as proof that the behavior works or that checks passed.
+Change local files only. Don't stage, commit, amend, or push, and don't change anything on GitHub. The user handles commits.

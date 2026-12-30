@@ -16,7 +16,7 @@ Use concise Markdown rather than introducing a database or runner. Include:
 - Current stage: prerequisites, implementation, acceptance, review, or handoff; and whether active, stopped, or complete.
 - Completed steps, remaining work, justified design adjustments, departures from the plan or specs that the user approved, and unresolved decisions.
 - Acceptance labels with check commands/reproductions, actual outcomes, code identity, and limitations. Identify uncommitted code using a diff or content snapshot that includes relevant untracked additions; `HEAD` alone is insufficient.
-- Review outcome, completed pass count, available clean-pass/finding-attempt counts, unresolved findings, and any terminal stop reason. Keep the review loop's detailed finding ledger in session notes as it requires; summarize recovery-critical results here.
+- Review outcome, completed pass count, available clean-pass/finding-attempt counts, unresolved findings, follow-ups, settled questions with their sources, and any terminal stop reason. Keep the review loop's detailed finding ledger in session notes as it requires; summarize recovery-critical results here.
 - The next action and any environment requirements.
 
 Update at stage boundaries and when stopping. This is advisory recovery context, not an atomic job ledger or proof of execution. A crash can occur before an update.
@@ -27,4 +27,4 @@ Look for a record in both locations, in every change folder for this project, be
 
 Changed plans or specs require checking that implementation and acceptance still match. Resolve material product or architecture changes with the user before resuming implementation. Changed code invalidates affected checks and review results. Inspect the final code before trusting a saved completion claim; rerun affected checks when identity or evidence is uncertain.
 
-An interrupted review is not a clean pass. Supply known consumed counts and finding attempts when continuing the review loop; retain limits and reset clean-pass credit when the reviewed state is uncertain. If counts cannot be recovered safely, stop and explain the uncertainty rather than inventing unused budget. A prior terminal stop stays stopped until the user resolves it or explicitly authorizes a new attempt; a repeated invocation alone does not erase an exhausted budget.
+An interrupted review is not a clean pass. Supply known consumed counts, finding attempts, follow-ups, and settled questions when continuing the review loop; retain limits and reset clean-pass credit when the reviewed state is uncertain. If counts cannot be recovered safely, stop and explain the uncertainty rather than inventing unused budget. A prior terminal stop stays stopped until the user resolves it or explicitly authorizes a new attempt; a repeated invocation alone does not erase an exhausted budget.
