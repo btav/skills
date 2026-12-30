@@ -36,6 +36,7 @@ flags.
 - `btav-why` — Dig up why code is the way it is from git and PR history
 - `btav-blast` — Map affected callers, contracts, and stale assumptions beyond the diff
 - `btav-bro` — Restate the last message in plain language
+- `btav-handoff` — Write a note so a fresh session or another tool can continue the work
 - `btav-mode` — Session mode that routes tasks to the matching skill above
 
 All are explicit-invocation only — they don't auto-fire on adjacent phrasings, `btav-mode` included.
@@ -74,7 +75,7 @@ Export the absolute path to your local vault folder in `~/.zshenv` and launch yo
 export OBSIDIAN_VAULT_PATH="$HOME/path/to/My Vault"
 ```
 
-Plans save as `plan.md` and specs as `product.md` and `tech.md` under `$OBSIDIAN_VAULT_PATH/btav/<project>/<change>/`. An explicit destination takes precedence. With the variable unset, plans stay in chat and specs follow the project's convention, defaulting to `docs/specs/<change>/`.
+Plans save as `plan.md` and specs as `product.md` and `tech.md` under `$OBSIDIAN_VAULT_PATH/btav/<project>/<change>/`. An explicit destination takes precedence. With the variable unset, plans stay in chat and specs follow the project's convention, defaulting to `docs/specs/<change>/`. `btav-deliver` saves its progress as `progress.md` in the same vault folder, or inside `.git` when the vault is unset or can't be written.
 
 To deliver a plan or specs saved in Obsidian, start in the target checkout and pass the absolute plan file or spec directory to `btav-deliver`. Quote a path containing spaces.
 

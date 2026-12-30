@@ -1,7 +1,7 @@
 ---
 name: btav-unslop
-description: Improve pasted prose while preserving tone. Keep it simple, restructure only when required, and scrub AI writing tropes. Use only when explicitly invoked.
-argument-hint: "<text>"
+description: Improve prose while preserving tone. Keep it simple, restructure only when required, and scrub AI writing tropes. Use only when explicitly invoked.
+argument-hint: "<file or text>"
 disable-model-invocation: true
 ---
 
@@ -11,11 +11,11 @@ Rewrite the user's text to be simpler and cleaner without changing voice.
 
 ## Input
 
-The user pastes one or more passages of prose to improve. The text may be a paragraph, an email, a Slack message, a doc, a README — anything written in prose.
+The user pastes one or more passages of prose to improve, or gives the path of a file to read. Print the rewrite; don't edit the file. The text may be a paragraph, an email, a Slack message, a doc, a README — anything written in prose.
 
 When another btav skill needs a prose pass, use only the [Prose checklist](references/prose-checklist.md), then return control to that skill. Its task and output format still apply; this skill's standalone rewrite workflow does not.
 
-If no prose is supplied with the invocation, ask one short question — "Paste the text you want improved." — and stop. Do not invent text to edit, and do not grab a previous message in the conversation as the input.
+If no prose is supplied with the invocation, ask one short question — "Paste the text or give me a path." — and stop. Do not invent text to edit, and do not grab a previous message in the conversation as the input.
 
 ## How to improve
 

@@ -33,6 +33,8 @@ Section titles use `###`, the changes list uses `-` bullets, and any file path, 
 - (prefix) `path/to/file.ext` — <one sentence recap of the change>
 - (prefix) `path/to/other.ext` — <one sentence recap>
 
+Hard to undo: <what can't be reversed by reverting the PR; omit this paragraph when a revert is enough>
+
 Verification: <available evidence and result; omit this paragraph when none is available>
 ```
 ````
@@ -61,9 +63,9 @@ Pick exactly one — the dominant intent of that file's change:
 - `(refactor)` — internal restructuring; no behavior change and no bug fix
 - `(perf)` — performance improvement
 - `(test)` — adding or updating tests
-- `(build)` — build system, bundler, package manifests, lockfiles
+- `(build)` — build system, bundler, dependencies, package manifests, lockfiles
 - `(ci)` — CI/CD config (GitHub Actions, pipelines, release workflows)
-- `(chore)` — routine maintenance that doesn't fit elsewhere (deps bump, renames, dead-code removal)
+- `(chore)` — routine maintenance that fits no more specific type
 - `(revert)` — reverts a prior commit
 
 ## Rules for Description and Why
@@ -74,9 +76,13 @@ Pick exactly one — the dominant intent of that file's change:
 - **Description** starts with the concrete problem or need, then states the resulting behavior. Use a brief before/after example when it helps. If the problem is not established, describe the behavior change without inventing one.
 - **Why** is *why* — the problem, user need, incident, or follow-up that motivated it. Don't restate Description in different words. Use only motivation supported by the supplied context, diff, or history. If none is established, say "The supplied changes do not record the motivation." Don't invent an incident, migration, or chronology to fill the section.
 
+## Hard to undo
+
+Add a one-sentence `Hard to undo:` paragraph after the Changes bullets only when reverting the PR would not restore the earlier state. Examples are a migration that drops or rewrites data, a deleted resource, or a published API or file format that others may already use. Name what is lost or committed to, using only what the diff shows. Most PRs don't need it.
+
 ## Verification evidence
 
-When evidence is available, append a short `Verification:` paragraph after the Changes bullets, inside the same Markdown fence. It is not a fourth section or a semantic change bullet.
+When evidence is available, append a short `Verification:` paragraph at the end, inside the same Markdown fence. It is not a fourth section or a semantic change bullet.
 
 - Use observed results from this session, user-supplied results, or check results tied to the selected change set. Attribute user-supplied results instead of implying you ran them.
 - Name the check or reproduction and its actual outcome, including relevant failures or gaps. Only carry evidence forward when it covers the version being summarized; omit stale or unrelated results.
