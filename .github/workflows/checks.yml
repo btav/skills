@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck -x install.sh uninstall.sh lib.sh scripts/*.sh tests/*.sh
+      - run: shellcheck -x install.sh uninstall.sh lib.sh scripts/*.sh tests/*.sh skills/*/scripts/*.sh
       - run: scripts/check-skills.sh
       - run: tests/install.sh
+      - run: tests/fill-hunks.sh

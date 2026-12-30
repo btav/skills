@@ -54,6 +54,17 @@ Rules:
 - **Wrap every code reference in backticks** — file paths, function/class/variable names, type names, env vars, CLI flags, line numbers (e.g. `Profile.tsx:42`).
 - **Group mechanical churn**, as defined above, into a single entry per cause with no `@@` header: e.g. `### Mechanical: import path updates` followed by a `#### Change` section that names the count and the cause.
 
+## Large diffs
+
+When the hunks to walk total more than about 150 lines, let the script copy them instead of retyping them:
+
+1. Save the chosen diff to a file in a new temporary folder outside the repo, and read it there. Add each untracked file with `git diff --no-index -- /dev/null <path>`, which exits 1 even when it works.
+2. In the same folder, write `notes.md` in the output format above, but leave out every diff block. Copy each heading's path and `@@` line exactly.
+3. Run `scripts/fill-hunks.sh <diff-file> <notes.md> > <walkthrough.md>` from this skill's folder. If it rejects a heading, correct the heading and rerun. It also lists hunks that have no entry: each one must belong to a mechanical group, or it needs an entry.
+4. Reply with the walkthrough's full path and nothing else. Don't print the walkthrough or read it back.
+
+If you can't write files or run the script, print the walkthrough as usual.
+
 ## Lens notes
 
 Read the shared [Lens catalog](../btav-review/references/lenses.md) for the six lenses and what each one covers. Used here as **observations** rather than verdicts — they help the human reviewer decide where to look harder, nothing more.
