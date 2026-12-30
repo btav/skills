@@ -101,10 +101,10 @@ Uses the configured `API_BASE_URL` for user requests instead of always calling s
 
 ---
 
-### `src/api/users.ts` — `@@ -45,0 +46,5 @@`
+### `src/api/users.ts` — `@@ -55,0 +56,5 @@`
 
 ```diff
-@@ -45,0 +46,5 @@ export async function getUser(id: string) {
+@@ -55,0 +56,5 @@ export async function getUser(id: string) {
 +export async function getUserOrThrow(id: string) {
 +  const u = await getUser(id)
 +  if (!u) throw new Error(`user ${id} not found`)

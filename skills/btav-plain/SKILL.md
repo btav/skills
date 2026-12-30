@@ -15,7 +15,7 @@ A file path, a pasted document, or a diff of prose. READMEs, docs, specs, PR bod
 
 If no document is supplied with the invocation, ask one short question — "Paste the document or give me a path." — and stop. Do not invent text to audit, and do not grab a previous message in the conversation as the input.
 
-Report findings and change nothing. To rewrite prose, use `btav-unslop`.
+Report findings and change nothing. If the user asks for a rewrite, end the audit with one line telling them to run `btav-unslop`; don't run it or rewrite the document yourself.
 
 ## The four principles
 
