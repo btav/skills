@@ -12,7 +12,7 @@ Use a short task key based on the spec directory, plan path, or goal of a plan s
 Use concise Markdown rather than introducing a database or runner. Include:
 
 - Absolute checkout path, and the absolute spec directory or plan file, readiness, and the content or hashes used for this attempt. For a plan supplied in conversation, keep the agreed plan text in the local record so it can be identified on resume.
-- Starting revision, fixed review-anchor commit, task scope, and the inventory of pre-existing changes that must be preserved.
+- Branch, starting revision, fixed review-anchor commit, task scope, and the inventory of pre-existing changes that must be preserved.
 - Current stage: prerequisites, implementation, acceptance, review, or handoff; and whether active, stopped, or complete.
 - Completed steps, remaining work, justified design adjustments, departures from the plan or specs that the user approved, and unresolved decisions.
 - Acceptance labels with check commands/reproductions, actual outcomes, code identity, and limitations. Identify uncommitted code using a diff or content snapshot that includes relevant untracked additions; `HEAD` alone is insufficient.

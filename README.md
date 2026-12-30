@@ -63,7 +63,7 @@ Use `btav-plan` for a quick implementation plan. Use `btav-spec` when you want t
 | Codex | `$btav-plan <request>` | `$btav-spec <request>` | `$btav-deliver <plan-file-or-spec-directory>` |
 | Pi | `/skill:btav-plan <request>` | `/skill:btav-spec <request>` | `/skill:btav-deliver <plan-file-or-spec-directory>` |
 
-For a plan in the current conversation, invoke `btav-deliver` with a reference such as `use the plan above`. Delivery builds the change, runs checks, reviews the changes, and drafts PR text. Repeat the invocation with the same input to resume. You handle commits, publishing, merging, and deployment.
+For a plan in the current conversation, invoke `btav-deliver` with a reference such as `use the plan above`. Delivery builds the change, runs checks, reviews the changes, and drafts PR text. Repeat the invocation with the same input to resume. It starts a new branch if you are on the default one, and leaves the changes uncommitted unless you ask, as in `deliver this and open a PR`. You handle merging and deployment.
 
 `btav-deliver` and `btav-review-loop` need a fresh reviewer for each pass. They use subagents when the tool has them. Pi has none built in, so each reviewer runs as a separate `pi -p` process. That needs no extra package, but it needs Pi 1.0.4 or later with a model provider set up.
 

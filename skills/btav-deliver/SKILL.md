@@ -1,6 +1,6 @@
 ---
 name: btav-deliver
-description: Implement one change from a ready plan or paired product and tech specs, verify acceptance, run bounded review, and hand back local changes. Use only when explicitly invoked.
+description: Implement one change from a ready plan or paired product and tech specs, verify acceptance, run bounded review, and hand back local changes, or commit and open a PR when asked. Use only when explicitly invoked.
 argument-hint: "<plan file or spec directory>"
 disable-model-invocation: true
 ---
@@ -26,6 +26,8 @@ Require a Git checkout and a valid review base. Read [Shared diff selection](../
 Check that the approach still fits the current repository. Explain stale assumptions and resolve material departures with the user before editing. Record small implementation adjustments and their rationale.
 
 Check that this session can launch fresh reviewers before editing code, either as subagents or as the separate process described in [btav-review-loop](../btav-review-loop/SKILL.md). If neither is available, report that prerequisite and stop before implementation.
+
+If the default branch is checked out, create and switch to a new branch before editing, named the way the repository names its branches. Uncommitted work comes along unchanged. Stay on any other branch, and follow the user or repository instructions if they say where to work.
 
 Read [Progress and recovery](references/progress.md), then load or create the task record. If no location can be written, report that no resume record was saved and continue.
 
@@ -53,4 +55,6 @@ Success requires satisfied acceptance criteria, passing required checks, and suc
 
 Once delivery has started, update local progress at stage boundaries and whenever stopping and writes are permitted. Finish with the change summary, acceptance results, observed checks, review outcome, unresolved items, and next action. For a successful task, apply [btav-pr-body](../btav-pr-body/SKILL.md) to the same explicit task scope and available final evidence; include its draft as the PR-text portion of the handoff. Its standalone output format applies inside that portion.
 
-Leave all changes local. Do not stage, commit, amend, push, create or modify PRs, merge, or deploy. Do not modify global harness settings or install skills as part of delivering a task.
+Leave all changes local unless the user's request asks to commit, push, or open a PR. When it does, wait until the task succeeds, then follow **Committing and publishing** in [btav-mode](../btav-mode/SKILL.md), using the PR draft above. Commit only this task's changes. If the task did not succeed, leave the changes uncommitted and say why.
+
+Do not amend existing commits, merge, or deploy. Do not modify global harness settings or install skills as part of delivering a task.
