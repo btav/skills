@@ -13,7 +13,7 @@ Run a fresh reviewer, fix what is real, verify it, and review again with cleared
 
 Read [Shared diff selection](../btav-review/references/diff-selection.md) before choosing the source and base. Follow its **Review-loop anchor** section: resolve the anchor commit once, keep it for the whole loop, and have every pass cover the full cumulative change set, including untracked files and earlier fixes.
 
-Read the PR title and description or the user's framing first, plus any spec or plan the user or calling skill supplies, or that the PR links. Intent is what separates a deliberate change from an accidental regression.
+Read the PR title and description or the user's framing first, plus any spec or plan the user or calling skill supplies, or that the PR links. If you can't read the spec, stop and ask the user for its text. Intent is what separates a deliberate change from an accidental regression.
 
 This skill fixes code locally. If the user names a PR, resolve it to a local writable checkout first. If you can't, stop and ask the user to check out the branch.
 
@@ -28,7 +28,7 @@ You run the checks. Reviewers stay read-only under `btav-review`.
 - **Verify each behavioral fix** before the next review. Prefer reproducing the failure, then watching it pass. For runtime or UI behavior, reproduce it directly when you can, and say what unit or mocked tests leave unverified.
 - **Keep evidence current.** Record the command, its result, and the working diff it covered. Later edits to that behavior invalidate it, and `HEAD` alone doesn't identify uncommitted changes. Rerun affected checks before the final report.
 - **Handle failures within scope.** A confirmed regression is actionable even if a reviewer approves. Record unrelated or environmental failures without repairing the whole repository.
-- **Report gaps honestly.** A failed check is `failed`; an unavailable or inconclusive one is `incomplete`. If no relevant check can run, finish the reviews and report the gap. Use `not applicable` only when nothing can be executed, such as a prose-only change, and say why.
+- **Report gaps honestly.** A failed check is `failed`; an unavailable or inconclusive one is `incomplete`. If no relevant check can run, finish the reviews and report the gap. Use `not applicable` only when executable checks don't apply to the change, such as a prose-only change, and say why.
 
 ## Core loop
 
@@ -43,7 +43,7 @@ Use the `btav-review` skill at <path> to review the full cumulative local change
 Give the reviewer:
 
 - the original goal
-- the spec or plan: file paths when it is saved, the agreed text when it exists only in chat. Leave the spec sentence out when there is none
+- the spec or plan: file paths when it is saved locally, otherwise its text, such as for a web link or a plan in chat. Leave the spec sentence out when there is none
 - departures from the spec that the user approved, and settled questions with their sources
 - observed check results, if useful
 
@@ -75,21 +75,25 @@ Stop and tell the user that this skill needs fresh reviewers. If they explicitly
 
 **Questions.** Look for the answer in the code, the spec, the PR, and what the user has already said.
 
-- **Answered:** note the source. Your own judgment is not a source. If the answer shows a defect, treat it as an actionable finding; otherwise the question is settled.
+- **Answered:** note the source. Your own judgment is not a source. If the answer shows a defect, decide whether it is blocking and sort it with the findings above; otherwise the question is settled.
 - **Not answered, and the answer could change the code:** the question is open. Fix any actionable findings first, then stop and ask.
 - **Not answered, but no answer would change the code:** list it as a follow-up.
 
 A **clean pass** has no actionable findings and no open questions. Follow-ups, settled questions, and the file summary don't affect it.
 
+A review that says it couldn't read the spec is never a clean pass. Fix how you supplied the spec before the next pass. If you can't, stop and report that the change wasn't checked against it.
+
 Keep a short ledger in session notes, not a repository file. Give each distinct defect a stable ID with its location, status (`open`, `fixed`, `disagreed`, or `deferred`), evidence, and fix attempts. Merge repeat reports under the same ID, even when the wording or line numbers change, and keep the attempt count.
 
 ### 3. Confirm before fixing
 
-For each actionable finding, read the file and surrounding code, trace at least one real call path when correctness depends on reachability, and drop anything the code doesn't support. False positives are worse than missed nits.
+For each actionable finding, and each `issue` you will list as a follow-up, read the file and surrounding code, trace at least one real call path when correctness depends on reachability, and drop anything the code doesn't support. False positives are worse than missed nits.
 
 If that removes every actionable finding, the pass still isn't clean. Launch another reviewer without editing.
 
 ### 4. Fix the real findings
+
+Check the [stop conditions](#stop-conditions) before editing. After pass 6, report the findings instead of fixing them, because no reviewer would see the fix.
 
 Apply the smallest correct fix where the bug belongs. Prefer root causes over symptom guards, and preserve public behavior unless the change is meant to break it. Add the smallest nearby regression test when it locks in the fix using the repository's existing test setup. Leave unrelated cleanup alone.
 
@@ -97,7 +101,7 @@ Never edit the spec to settle a finding. If the spec itself looks wrong, stop an
 
 ### 5. Verify and repeat
 
-Run affected checks, update the ledger, and check the stop conditions before launching another reviewer. Count as you go:
+Run affected checks, update the ledger, and check the stop conditions again before launching another reviewer. Count as you go:
 
 - **Total passes:** add 1 for every completed fresh review, including the first.
 - **Clean passes in a row:** add 1 for a clean pass. Reset to 0 after actionable findings or any edit to the reviewed change set.
@@ -114,6 +118,7 @@ Stop when any of these is true:
 - six passes are used, including across a resume
 - no fresh reviewer is available, or the single same-agent pass is done
 - an open question remains after the actionable findings are fixed
+- the spec can't be read and you can't supply it another way, or it looks wrong and needs the user's decision
 - the remaining findings can't be confirmed from the code with reasonable confidence
 - the same finding survives two fix attempts without a clear next move
 - a confirmed verification failure can't be fixed within the task's scope or environment
