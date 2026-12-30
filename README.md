@@ -27,7 +27,7 @@ flags.
 - `btav-commit-msg` — Draft a short Conventional Commit subject
 - `btav-pr-body` — Draft a problem-first PR body with available verification evidence
 - `btav-diff` — Walk a diff hunk-by-hunk
-- `btav-review` — Summarize every changed file, then review code with clear locations, problems, and fixes
+- `btav-review` — Summarize every changed file, then review code with clear locations, problems, and fixes; add a spec or plan to check against it
 - `btav-investigate` — Root-cause analysis with ranked hypotheses and evidence
 - `btav-unslop` — Rewrite prose to be simpler, preserve tone, and remove AI tells
 - `btav-plain` — Check a document against the four ISO 24495-1 plain language principles

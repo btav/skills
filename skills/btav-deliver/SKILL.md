@@ -41,7 +41,7 @@ Investigate and fix failures within scope. Stop with evidence when a material de
 
 ## Review the cumulative change
 
-Read and apply [btav-review-loop](../btav-review-loop/SKILL.md), supplying the original intent, ready plan or specs, fixed anchor, explicit task scope, and current verification evidence. Keep unrelated work outside that explicit scope while including all task changes, including untracked additions. The shared diff-selection guide honors a caller's explicit scope.
+Read and apply [btav-review-loop](../btav-review-loop/SKILL.md), supplying the original intent, the ready plan or specs for each reviewer to check against, departures the user approved, the fixed anchor, explicit task scope, and current verification evidence. Keep unrelated work outside that explicit scope while including all task changes, including untracked additions. The shared diff-selection guide honors a caller's explicit scope.
 
 Preserve the helper's fresh-reviewer requirement, six-pass cap, two-attempt finding limit, and stop conditions. Do not restart an exhausted or unsuccessful loop just to obtain approval. If fresh reviewers are unavailable, follow the helper's stop behavior; do not substitute self-review and report fresh validation.
 

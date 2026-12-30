@@ -9,7 +9,7 @@ Use concise Markdown rather than introducing a database or runner. Include:
 - Absolute spec directory or plan file, readiness, and the content or hashes used for this attempt. For a plan supplied in conversation, keep the agreed plan text in the local record so it can be identified on resume.
 - Starting revision, fixed review-anchor commit, task scope, and the inventory of pre-existing changes that must be preserved.
 - Current stage: prerequisites, implementation, acceptance, review, or handoff; and whether active, stopped, or complete.
-- Completed steps, remaining work, justified design adjustments, and unresolved decisions.
+- Completed steps, remaining work, justified design adjustments, departures from the plan or specs that the user approved, and unresolved decisions.
 - Acceptance labels with check commands/reproductions, actual outcomes, code identity, and limitations. Identify uncommitted code using a diff or content snapshot that includes relevant untracked additions; `HEAD` alone is insufficient.
 - Review outcome, completed pass count, available clean-pass/finding-attempt counts, unresolved findings, and any terminal stop reason. Keep the review loop's detailed finding ledger in session notes as it requires; summarize recovery-critical results here.
 - The next action and any environment requirements.
