@@ -30,6 +30,7 @@ When a task matches a row, apply the named skill instead of improvising the same
 | Improve pasted prose | `btav-unslop` |
 | Check or rewrite a document for plain language | `btav-plain` |
 | Restate the last message in plain language | `btav-bro` |
+| Write a note so a fresh session or another tool can continue the work | `btav-handoff` |
 
 Routing rules:
 

@@ -36,6 +36,7 @@ flags.
 - `btav-why` — Dig up why code is the way it is from git and PR history
 - `btav-blast` — Map affected callers, contracts, and stale assumptions beyond the diff
 - `btav-bro` — Restate the last message in plain language
+- `btav-handoff` — Write a note so a fresh session or another tool can continue the work
 - `btav-mode` — Session mode that routes tasks to the matching skill above
 
 All are explicit-invocation only — they don't auto-fire on adjacent phrasings, `btav-mode` included.
