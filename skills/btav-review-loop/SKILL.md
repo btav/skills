@@ -13,7 +13,7 @@ Run a fresh reviewer. Fix what is real. Verify affected behavior and re-review w
 
 Read [Shared diff selection](../btav-review/references/diff-selection.md) before choosing the source and base. Apply its review-loop anchor rules so every pass includes the full cumulative local changes and non-ignored untracked files.
 
-Before starting, read the PR title and description or the user's framing. Authorial intent matters for distinguishing intentional changes from accidental regression. Also read any spec or plan the user or calling skill supplies, or that the PR links.
+Before starting, read the PR title and description or the user's framing. Authorial intent matters for distinguishing intentional changes from accidental regression. Also read any spec or plan the user or calling skill supplies, or that the PR links. If you can't read it, stop and ask the user for its text.
 
 This skill fixes code locally. If the user names a PR URL or number, resolve it to a local writable checkout before starting the loop. If you can't access the PR branch locally, stop and ask the user to check out the branch or point you at a writable repo.
 
@@ -52,7 +52,7 @@ Prompt shape:
 Use the `btav-review` skill at <path> to review the full cumulative local change set against the fixed commit <review-anchor>. Include the original changes, all fixes made in this loop, staged and unstaged changes, and non-ignored untracked files. Check it against the spec at <absolute paths>. Return only the review.
 ```
 
-Give the reviewer the original goal, the spec or plan, and minimum necessary context. Pass file paths when the spec is saved and the agreed text when it exists only in chat; leave the spec sentence out when there is none. Include any departure from the spec that the user approved. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
+Give the reviewer the original goal, the spec or plan, and minimum necessary context. Pass file paths when the spec is saved locally. Otherwise, such as for a web link or a plan in chat, include its text. Leave the spec sentence out when there is none. Include any departure from the spec that the user approved. Observed check results may be included as evidence. Don't leak your suspected bugs, intended fixes, finding ledger, or prior conclusions into the prompt. Do not edit scoped files while the reviewer is running.
 
 After you have consumed a completed reviewer result, close or release that reviewer subagent before starting another pass when the runtime supports it.
 
@@ -104,6 +104,8 @@ Verdict: approve — no issues found.
 ```
 
 that is a clean pass, including when it starts with a file summary or reports no changed files. Do not require the entire review output to match the verdict line.
+
+A review that says it couldn't read the spec is never a clean pass. Fix how you supplied the spec before the next pass. If you can't, stop and report that the change wasn't checked against it.
 
 A review is question-only when it has a `question:` and no actionable findings remain, even if it also has nitpicks or other non-actionable comments. Stop and show the questions to the user before awarding any clean-pass credit.
 
@@ -168,6 +170,7 @@ Stop the loop when any of these is true:
 - fresh reviewers are unavailable and the user hasn't asked for a degraded pass
 - a single degraded review/fix pass has completed
 - the latest review is question-only
+- the spec can't be read, or it looks wrong and needs the user's decision
 - the remaining findings can't be verified from the code with reasonable confidence
 - the same finding survives two fix attempts without a clear next move
 - a confirmed verification failure cannot be fixed within the task's scope or available environment

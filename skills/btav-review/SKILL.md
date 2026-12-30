@@ -26,7 +26,7 @@ In rough priority order:
 - **Bugs** — wrong logic, off-by-one, broken control flow, race conditions, null/undefined that will be dereferenced, wrong API endpoints, leaked credentials, data-loss risks.
 - **Regressions** — behavior changes that look unintentional given the diff's stated purpose.
 - **Security** — injection, auth bypass, unsafe deserialization, secrets in code.
-- **Spec mismatches** — only with a written spec: a requirement that is missing, partly done, or done differently, or behavior the spec rules out. These are blocking. Quote the spec line in `Problem:`.
+- **Spec mismatches** — only with a written spec: a requirement that is missing, partly done, or done in a way that changes the agreed scope, behavior, or architecture; or behavior the spec rules out. These are blocking. Quote the spec line in `Problem:`.
 - **Project conventions** — read applicable `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` files (root and any in modified directories) and call out clear violations. Don't invent conventions the project doesn't actually have.
 - **Clarity** — only when a small change makes the code obviously easier to read. Bias toward leaving working code alone.
 - **Obvious over-engineering introduced by this diff** — only when a smaller replacement is locally provable. Prefer `suggestion:` unless the extra complexity causes a real bug, regression, or convention violation.
@@ -41,6 +41,8 @@ In rough priority order:
 A lens is a way of looking at the diff that can help identify a concrete problem. Read the shared [Lens catalog](references/lenses.md) for the six lenses and what each one covers.
 
 ## What NOT to flag
+
+Nothing in this list excuses a spec mismatch, even in a file the diff didn't touch. Only the user's approval does.
 
 - Routine formatting and tooling diagnostics already covered by configured checks. Avoid duplicating raw diagnostics; flag a demonstrated defect that breaks intended behavior or a required check, using the evidence and severity rules above.
 - Pre-existing code outside the diff. (Exception: if the diff *touches* a line and the surrounding context reveals a serious bug introduced by these changes, flag it.)
@@ -75,7 +77,7 @@ If there are findings, follow the summary with a `## Findings` section. Use thes
 
 | Prefix | Meaning | Blocks merge? |
 |---|---|---|
-| `issue (blocking):` | Bug, regression, security/data-loss risk, or clear convention violation that must be fixed before merge | Yes |
+| `issue (blocking):` | Bug, regression, security/data-loss risk, spec mismatch, or clear convention violation that must be fixed before merge | Yes |
 | `issue (non-blocking):` | Real problem but small enough that the PR can ship and a follow-up handles it | No |
 | `suggestion:` | A clearer / safer / more idiomatic way to write the same code | No |
 | `question:` | You don't understand intent — ask the author | No |
