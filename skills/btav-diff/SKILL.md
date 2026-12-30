@@ -85,10 +85,10 @@ Input: a small TypeScript PR — replaces a hardcoded staging URL with the confi
 Output:
 
 ````
-### `src/api/users.ts` — `@@ -40,7 +40,7 @@`
+### `src/api/users.ts` — `@@ -41,4 +41,4 @@`
 
 ```diff
-@@ -40,7 +40,7 @@ export async function getUser(id: string) {
+@@ -41,4 +41,4 @@ export async function getUser(id: string) {
 -  const res = await fetch('https://staging.api.example.com/users/' + id)
 +  const res = await fetch(`${API_BASE_URL}/users/${id}`)
    if (!res.ok) return null
@@ -101,10 +101,10 @@ Uses the configured `API_BASE_URL` for user requests instead of always calling s
 
 ---
 
-### `src/api/users.ts` — `@@ -55,3 +55,7 @@`
+### `src/api/users.ts` — `@@ -45,0 +46,5 @@`
 
 ```diff
-@@ -55,3 +55,7 @@ export async function getUser(id: string) {
+@@ -45,0 +46,5 @@ export async function getUser(id: string) {
 +export async function getUserOrThrow(id: string) {
 +  const u = await getUser(id)
 +  if (!u) throw new Error(`user ${id} not found`)
@@ -120,10 +120,10 @@ YAGNI — no caller in this diff uses `getUserOrThrow`; worth confirming a follo
 
 ---
 
-### `src/components/Profile.tsx` — `@@ -12,3 +12,3 @@`
+### `src/components/Profile.tsx` — `@@ -12,2 +12,2 @@`
 
 ```diff
-@@ -12,3 +12,3 @@ export function Profile({ user }: Props) {
+@@ -12,2 +12,2 @@ export function Profile({ user }: Props) {
 -  return <span>{user.email.toLowerCase()}</span>
 +  return <span>{user.email?.toLowerCase()}</span>
  }
@@ -137,7 +137,7 @@ Guards against `user.email` being undefined before lowercasing, so users with no
 ### `src/hooks/useUser.ts` — `@@ -5,3 +5,3 @@`
 
 ```diff
-@@ -5,3 +5,3 @@ export function useUser(id: string) {
+@@ -5,3 +5,3 @@ export async function useUser(id: string) {
 -  const data = await getUser(id)
 -  return data
 +  const user = await getUser(id)

@@ -27,8 +27,8 @@ When a task matches a row, apply the named skill instead of improvising the same
 | Assess what a change could break beyond the diff | `btav-blast` |
 | Write a commit message | `btav-commit-msg` |
 | Draft a PR body | `btav-pr-body` |
-| Improve pasted prose | `btav-unslop` |
-| Check or rewrite a document for plain language | `btav-plain` |
+| Improve or rewrite prose | `btav-unslop` |
+| Check a document for plain language | `btav-plain` |
 | Restate the last message in plain language | `btav-bro` |
 
 Routing rules:

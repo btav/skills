@@ -1,7 +1,7 @@
 ---
 name: btav-plain
-description: Check a document against the four ISO 24495-1 plain language principles. Reports findings anchored to the text; rewrites only on request. Use only when explicitly invoked.
-argument-hint: "<file or text> [--rewrite]"
+description: Check a document against the four ISO 24495-1 plain language principles. Reports findings anchored to the text. Use only when explicitly invoked.
+argument-hint: "<file or text>"
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,7 @@ A file path, a pasted document, or a diff of prose. READMEs, docs, specs, PR bod
 
 If no document is supplied with the invocation, ask one short question — "Paste the document or give me a path." — and stop. Do not invent text to audit, and do not grab a previous message in the conversation as the input.
 
-Audit is the default: report findings, change nothing. Rewrite only on `--rewrite` or an explicit request.
+Report findings and change nothing. To rewrite prose, use `btav-unslop`.
 
 ## The four principles
 
@@ -77,35 +77,26 @@ ISO 24495-1:2023 defines plain language as writing the intended reader can find,
 <findings a real reader test would settle. Omit this section when there are none.>
 ````
 
-## Rewrite mode
-
-Off by default. Fires on `--rewrite` or an explicit request.
-
-Output the rewritten document in exactly one plain-text fenced code block. Use a fence longer than any backtick fence inside the document. Nothing before or after the block. The fence is a copy-safe wrapper, not part of the text.
-
-Rewrite mode applies Relevant, Understandable, and Usable. It does not restructure the document, add headings, or invent facts to fill gaps; preserve gaps that require information the user did not supply.
-
 ## Relationship to btav-unslop
 
-Apply the sibling [Prose checklist](../btav-unslop/references/prose-checklist.md) alongside this skill's reader-centered principles. Consult its linked trope reference only when a specific pattern needs clarification. If the checklist isn't available, skip that pass — never block the audit on it. This skill retains its audit or rewrite mode and output format.
+Apply the sibling [Prose checklist](../btav-unslop/references/prose-checklist.md) alongside this skill's reader-centered principles. Consult its linked trope reference only when a specific pattern needs clarification. If the checklist isn't available, skip that pass — never block the audit on it. This skill keeps its own output format.
 
 - **Avoid duplicate findings.** Explain each problem once in terms of its effect on the stated reader. A trope label is optional, not a reason to load the full catalog.
 - **Sentence length.** The target is *parses on the first read*. Split dense sentences when that helps; keep short sentences and varied rhythm when they already work.
-- **Headings and lists.** Audit mode may recommend them for a document the reader navigates. Rewrite mode preserves the original structure and must not introduce headings, bullets, or markdown the original didn't have.
+- **Headings and lists.** Recommend them for a document the reader navigates.
 - **Defining terms.** Define terms the stated reader will not know; don't explain concepts they already understand.
 
 ## Rules
 
 - Anchor every finding to quoted text or, for missing content, to a named location in the document.
 - Judge against the stated reader. Change the reader and the findings change.
-- Preserve exact technical terms, proper nouns, and quoted material in any rewrite.
-- Preserve straight quotes (`"`, `'`); never substitute smart/curly quotes or unicode arrows (`→`, `⇒`).
+- Keep exact technical terms, proper nouns, quoted material, and straight quotes in any replacement wording.
 - A document that passes still uses `## Reader`, followed by `## Findings` with `No findings.`
 
 ## What NOT to do
 
 - **Don't quote or paraphrase ISO 24495-1 clause text.** The standard is paywalled. Cite a principle by name, never by clause number.
-- Don't rewrite in audit mode. Show the replacement sentence inside a finding, not a rewritten document.
+- Don't rewrite the document. Show a replacement sentence inside a finding.
 - Don't invent a reader the document doesn't imply. Infer one and label it as inferred.
 - Don't score, grade, or emit a readability index. The standard prescribes no formula.
 - Don't claim you tested with readers.
@@ -114,4 +105,4 @@ Apply the sibling [Prose checklist](../btav-unslop/references/prose-checklist.md
 ## Style rules
 
 - **No emojis. No "Generated with Claude" footers.**
-- Print the requested audit or rewrite and stop.
+- Print the audit and stop.
