@@ -19,7 +19,8 @@ Link to shared files with relative paths, such as `../btav-review/references/dif
 ```bash
 scripts/check-skills.sh
 tests/install.sh
-shellcheck -x install.sh uninstall.sh lib.sh scripts/*.sh tests/*.sh
+tests/fill-hunks.sh
+shellcheck -x install.sh uninstall.sh lib.sh scripts/*.sh tests/*.sh skills/*/scripts/*.sh
 ```
 
 CI runs the same commands on every pull request.
