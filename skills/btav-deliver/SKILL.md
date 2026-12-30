@@ -27,7 +27,7 @@ Check that the approach still fits the current repository. Explain stale assumpt
 
 Check that this session can launch fresh reviewers before editing code, either as subagents or as the separate process described in [btav-review-loop](../btav-review-loop/SKILL.md). If neither is available, report that prerequisite and stop before implementation.
 
-Read [Progress and recovery](references/progress.md), then load or create the local task record in the target checkout. If only that write is blocked, report that no resume record was saved and continue.
+Read [Progress and recovery](references/progress.md), then load or create the task record. If no location can be written, report that no resume record was saved and continue.
 
 ## Implement and verify
 
