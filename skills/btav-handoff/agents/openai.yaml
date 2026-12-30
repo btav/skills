@@ -1,0 +1,7 @@
+interface:
+  display_name: "btav handoff"
+  short_description: "Write a note so another session can continue the work"
+  default_prompt: "Use $btav-handoff to write a short, dated note so a fresh session or another coding tool can continue this work."
+
+policy:
+  allow_implicit_invocation: false
