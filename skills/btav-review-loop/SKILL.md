@@ -43,6 +43,7 @@ Use the `btav-review` skill at <path> to review the full cumulative local change
 Give the reviewer:
 
 - the original goal
+- the task scope, when the user or calling skill sets one, naming any unrelated local work to leave out
 - the spec or plan: file paths when it is saved locally, otherwise its text, such as for a web link or a plan in chat. Leave the spec sentence out when there is none
 - departures from the spec that the user approved, and settled questions with their sources
 - observed check results, if useful
@@ -75,7 +76,7 @@ Stop and tell the user that this skill needs fresh reviewers. If they explicitly
 
 **Questions.** Look for the answer in the code, the spec, the PR, and what the user has already said.
 
-- **Answered:** note the source. Your own judgment is not a source. If the answer shows a defect, decide whether it is blocking and sort it with the findings above; otherwise the question is settled.
+- **Answered:** note the source. Your own judgment is not a source, and the changed code can't show that a change was intended. If the answer shows a defect, decide whether it is blocking and sort it with the findings above; otherwise the question is settled.
 - **Not answered, and the answer could change the code:** the question is open. Fix any actionable findings first, then stop and ask.
 - **Not answered, but no answer would change the code:** list it as a follow-up.
 
@@ -89,7 +90,7 @@ Keep a short ledger in session notes, not a repository file. Give each distinct 
 
 For each actionable finding, and each `issue` you will list as a follow-up, read the file and surrounding code, trace at least one real call path when correctness depends on reachability, and drop anything the code doesn't support. False positives are worse than missed nits.
 
-If that removes every actionable finding, the pass still isn't clean. Launch another reviewer without editing.
+If that removes every actionable finding, the pass still isn't clean. Unless a [stop condition](#stop-conditions) applies, launch another reviewer without editing.
 
 ### 4. Fix the real findings
 
@@ -104,11 +105,11 @@ Never edit the spec to settle a finding. If the spec itself looks wrong, stop an
 Run affected checks, update the ledger, and check the stop conditions again before launching another reviewer. Count as you go:
 
 - **Total passes:** add 1 for every completed fresh review, including the first.
-- **Clean passes in a row:** add 1 for a clean pass. Reset to 0 after actionable findings or any edit to the reviewed change set.
+- **Clean passes in a row:** add 1 for a clean pass. Reset to 0 after any pass that isn't clean, and after any edit to the reviewed change set.
 
 After one clean pass, launch the next reviewer without editing.
 
-When a calling skill supplies recovery state for an interrupted loop, keep its anchor, total passes, and fix attempts. Keep clean-pass credit only when the reviewed state is confirmed unchanged. If the state is uncertain, stop and report the gap instead of inventing remaining budget. A loop that already stopped doesn't restart on its own.
+When a calling skill supplies recovery state for an interrupted loop, keep its anchor, total passes, fix attempts, follow-ups, and settled questions. Keep clean-pass credit only when the reviewed state is confirmed unchanged. If the recovery state itself, such as the pass count, is uncertain, stop and report the gap instead of inventing remaining budget. A loop that already stopped doesn't restart on its own.
 
 ## Stop conditions
 
@@ -116,7 +117,7 @@ Stop when any of these is true:
 
 - two consecutive fresh reviews are clean, including when the second is pass 6
 - six passes are used, including across a resume
-- no fresh reviewer is available, or the single same-agent pass is done
+- no fresh reviewer is available and the user hasn't asked for a same-agent pass, or that single pass is done
 - an open question remains after the actionable findings are fixed
 - the spec can't be read and you can't supply it another way, or it looks wrong and needs the user's decision
 - the remaining findings can't be confirmed from the code with reasonable confidence
@@ -131,7 +132,7 @@ During the loop, briefly say what each review found, what you fixed, the clean-p
 
 At the end, report:
 
-- the fixes made
+- the fixes made, naming any that no reviewer has seen
 - the review outcome: two clean passes, unresolved findings, open questions, pass limit reached, or no fresh reviewer
 - verification separately: `passed`, `failed`, `incomplete`, or `not applicable`, with commands, results, and gaps
 - unresolved findings with their IDs, and what blocked them
